@@ -1,4 +1,4 @@
-﻿\chapter{研究背景与任务定义}\label{ux7814ux7a76ux80ccux666fux4e0eux4efbux52a1ux5b9aux4e49}
+\chapter{研究背景、数据与实验协议}\label{ux7814ux7a76ux80ccux666fux4e0eux4efbux52a1ux5b9aux4e49}
 
 \section{工程背景与问题定义}\label{ux5de5ux7a0bux80ccux666f}
 
@@ -12,6 +12,7 @@
 类别标签 & 中文说明 & 典型空间特征 \\
 \midrule
 \endfirsthead
+\caption[]{WM-811K 九种典型晶圆缺陷类别（续）}\\
 \toprule
 类别标签 & 中文说明 & 典型空间特征 \\
 \midrule
@@ -32,7 +33,7 @@ Scratch & 划痕型 & 缺陷呈现出线状或细长条结构 \\
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig02_class_schematic.png}
-\caption{九类晶圆图谱的空间模式示意。颜色区分了三元离散状态：黑色为晶圆外区域，蓝色为正常芯粒，红色为失效芯粒。}\label{fig:class_schematic}
+\caption{九类晶圆图谱的空间模式示意；黑色为晶圆外区域，蓝色为正常芯粒，红色为失效芯粒。}\label{fig:class_schematic}
 \end{figure}
 
 \section{数据特性与研究挑战}\label{ux6570ux636eux7279ux6027ux4e0eux7814ux7a76ux6311ux6218}
@@ -41,9 +42,9 @@ Scratch & 划痕型 & 缺陷呈现出线状或细长条结构 \\
 
 当前文献往往偏重模型整体准确率的提升，却忽视了少数类别（如 Donut 等）的识别瓶颈，亦未对“批次泄漏（Batch Leakage）”隐患予以充分警惕。为此，本项目不仅致力于优化单一分类精度，更核心的目标在于：在严格排除批次泄漏的划分协议下，通过挖掘几何先验与深度特征的互补优势，构建一套兼顾少数类性能、可信泛化与可解释性的晶圆缺陷分类方案。
 
-\chapter{数据集分析}\label{ux6570ux636eux96c6ux5206ux6790}
+\section{数据集规模与类别分布}\label{ux6570ux636eux96c6ux5206ux6790}
 
-\section{数据规模}\label{ux6570ux636eux89c4ux6a21}
+\subsection{数据规模}\label{ux6570ux636eux89c4ux6a21}
 
 原始 LSWMD 数据文件包含 811,457 行记录，其中：
 
@@ -60,9 +61,15 @@ Scratch & 划痕型 & 缺陷呈现出线状或细长条结构 \\
 
 本报告主方案使用全部 172,950 个有标签样本重新建立批次安全的课程评估协议。638,507 个无标签样本不参与深度模型训练；新版本仅从其中筛选高置信、与有标签批次和封存批次均隔离的样本，为几何模型构造伪标签增强分支，从而尽量降低伪标签噪声和批次泄漏风险。
 
-\section{类别分布}\label{ux7c7bux522bux5206ux5e03}
+\subsection{类别分布}\label{ux7c7bux522bux5206ux5e03}
 
 \begin{longtable}{lrr}
+\caption{有标签样本类别分布}\label{tab:class_distribution} \\
+\toprule
+类别 & 样本数 & 占有标签样本比例 \\
+\midrule
+\endfirsthead
+\caption[]{有标签样本类别分布（续）}\\
 \toprule
 类别 & 样本数 & 占有标签样本比例 \\
 \midrule
@@ -96,14 +103,15 @@ Scratch & 1,193 & 0.6898\% \\
 
 因此，本项目将 Macro-F1 作为核心指标之一，并同时报告 Accuracy 和 Weighted-F1。
 
-\begin{figure}
+\begin{figure}[!htbp]
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig01_class_distribution.png}
-\caption{有标签样本类别分布与分组划分后的开发集、封存集类别比例。none 占比超过 85\%，而 Near-full 只有 149 个样本，说明 Macro-F1 对本任务非常必要。}
+\caption{有标签样本类别分布及开发集、封存集类别比例。}
 \end{figure}
+\FloatBarrier
 
 
-\section{常规随机划分的数据泄漏隐患}\label{ux4e3aux4ec0ux4e48ux666eux901aux968fux673aux5212ux5206ux4e0dux591fux53efux9760}
+\subsection{常规随机划分的数据泄漏隐患}\label{ux4e3aux4ec0ux4e48ux666eux901aux968fux673aux5212ux5206ux4e0dux591fux53efux9760}
 
 LSWMD 中存在 lotName 字段，用于表示生产批次。同一批次内的晶圆可能共享：
 
@@ -138,9 +146,9 @@ LSWMD 中存在 lotName 字段，用于表示生产批次。同一批次内的�
 
 因此，主方案采用 lotName 分组划分。
 
-\chapter{严格实验协议}\label{ux4e25ux683cux5b9eux9a8cux534fux8bae}
+\section{批次安全实验协议}\label{ux4e25ux683cux5b9eux9a8cux534fux8bae}
 
-\section{总体原则}\label{ux603bux4f53ux539fux5219}
+\subsection{总体原则}\label{ux603bux4f53ux539fux5219}
 
 主方案的评估协议为：
 
@@ -148,26 +156,18 @@ LSWMD 中存在 lotName 字段，用于表示生产批次。同一批次内的�
 全部有标签数据 → 按 lotName 分组 → 20\% 封存留出集 + 80\% 开发集 → 开发集五折分层分组 OOF → 只在 OOF 上调参 → 参数锁定 → 封存集一次性评估。
 \end{quote}
 
-其协议名称记录为：
-
-\begin{verbatim}
-all_labeled_group_holdout20_dev5_oof
-\end{verbatim}
-
-随机种子为：
-
-\begin{verbatim}
-20260617
-\end{verbatim}
+{\raggedright
+随机种子固定为 20260617，协议标识为 all\_labeled\_group\_\allowbreak{}holdout20\_dev5\_oof。
+\par}
 
 \begin{figure}
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig03_batch_safe_protocol.png}
-\caption{批次安全评估协议。全部有标签样本先按 lotName 分组，开发集用于五折 OOF 调参，封存集只在参数锁定后评估一次。}
+\caption{批次安全评估协议流程。}
 \end{figure}
 
 
-\section{外层封存留出集}\label{ux5916ux5c42ux5c01ux5b58ux7559ux51faux96c6}
+\subsection{外层封存留出集}\label{ux5916ux5c42ux5c01ux5b58ux7559ux51faux96c6}
 
 使用 StratifiedGroupKFold 构造近似 20\% 的外层留出集。该实现来自 scikit-learn 的分层分组交叉验证工具链\cite{pedregosa2011sklearn}，划分时同时考虑：
 
@@ -183,6 +183,12 @@ all_labeled_group_holdout20_dev5_oof
 实际划分如下：
 
 \begin{longtable}{lrrr}
+\caption{批次安全外层划分概况}\label{tab:holdout_split_overview} \\
+\toprule
+集合 & 样本数 & 比例 & 批次数 \\
+\midrule
+\endfirsthead
+\caption[]{批次安全外层划分概况（续）}\\
 \toprule
 集合 & 样本数 & 比例 & 批次数 \\
 \midrule
@@ -194,15 +200,17 @@ all_labeled_group_holdout20_dev5_oof
 合计 & 172,950 & 100\% & 10,762 \\
 \end{longtable}
 
-经程序审计：
-
-\begin{verbatim}
-开发集与封存集 lotName 交集数 = 0
-\end{verbatim}
+经程序审计，开发集与封存集的 lotName 交集数为 0，说明外层封存划分没有批次重叠。
 
 封存集各类别数量如下：
 
 \begin{longtable}{lrr}
+\caption{开发集与封存留出集的类别数量}\label{tab:dev_holdout_class_counts} \\
+\toprule
+类别 & 开发集 & 封存留出集 \\
+\midrule
+\endfirsthead
+\caption[]{开发集与封存留出集的类别数量（续）}\\
 \toprule
 类别 & 开发集 & 封存留出集 \\
 \midrule
@@ -220,7 +228,7 @@ Random & 693 & 173 \\
 Scratch & 954 & 239 \\
 \end{longtable}
 
-\section{开发集五折 OOF}\label{ux5f00ux53d1ux96c6ux4e94ux6298-oof}
+\subsection{开发集五折 OOF}\label{ux5f00ux53d1ux96c6ux4e94ux6298-oof}
 
 开发集继续使用 StratifiedGroupKFold 划分为五折。每一折均满足：
 
@@ -235,19 +243,11 @@ Scratch & 954 & 239 \\
   不重复、不遗漏。
 \end{itemize}
 
-实际审计结果：
-
-\begin{verbatim}
-fold 0 训练/验证 lotName 交集 = 0
-fold 1 训练/验证 lotName 交集 = 0
-fold 2 训练/验证 lotName 交集 = 0
-fold 3 训练/验证 lotName 交集 = 0
-fold 4 训练/验证 lotName 交集 = 0
-\end{verbatim}
+实际审计结果显示，fold 0 至 fold 4 的训练/验证 lotName 交集数均为 0，五折内部同样没有批次重叠。
 
 OOF 是 Out-of-Fold 的缩写。对开发集中的任意样本，其预测都由``训练时没有见过该样本及其批次''的模型产生。因此，将五折预测拼接后，可以得到覆盖整个开发集的近似无泄漏预测。
 
-\section{模型选择与最终评估隔离}\label{ux6a21ux578bux9009ux62e9ux4e0eux6700ux7ec8ux8bc4ux4f30ux9694ux79bb}
+\subsection{模型选择与最终评估隔离}\label{ux6a21ux578bux9009ux62e9ux4e0eux6700ux7ec8ux8bc4ux4f30ux9694ux79bb}
 
 以下操作仅允许在开发集 OOF 上完成：
 
@@ -283,13 +283,19 @@ OOF 是 Out-of-Fold 的缩写。对开发集中的任意样本，其预测都由
 
 参数锁定后，才将五个折模型分别应用到封存集，并将其概率取平均，再使用已经锁定的融合策略进行最终评估。
 
-\section{与数据集官方划分的关系}\label{ux4e0eux6570ux636eux96c6ux5b98ux65b9ux5212ux5206ux7684ux5173ux7cfb}
+\subsection{与数据集官方划分的关系}\label{ux4e0eux6570ux636eux96c6ux5b98ux65b9ux5212ux5206ux7684ux5173ux7cfb}
 
 需要明确说明：主方案将原始官方 Training 和 Test 中全部有标签数据合并，再重新按 lotName 建立课程评估协议。
 
 主方案中的数据来源构成为：
 
 \begin{longtable}{lrr}
+\caption{主方案样本来源构成}\label{tab:official_split_composition} \\
+\toprule
+集合 & 原官方 Training & 原官方 Test \\
+\midrule
+\endfirsthead
+\caption[]{主方案样本来源构成（续）}\\
 \toprule
 集合 & 原官方 Training & 原官方 Test \\
 \midrule
@@ -315,9 +321,9 @@ OOF 是 Out-of-Fold 的缩写。对开发集中的任意样本，其预测都由
 
 这一口径限定了各项指标的解释范围，避免将不同评估协议下的结果直接混合比较。
 
-\chapter{评价指标}\label{ux8bc4ux4ef7ux6307ux6807}
+\section{评价指标与使用原则}\label{ux8bc4ux4ef7ux6307ux6807}
 
-\section{Accuracy}\label{accuracy}
+\subsection{Accuracy}\label{accuracy}
 
 Accuracy 表示全部样本中预测正确的比例：
 
@@ -327,7 +333,7 @@ Accuracy 表示全部样本中预测正确的比例：
 
 Accuracy 直观反映整体分类正确率，但在 none 占 85.24\% 的情况下，可能被多数类主导。
 
-\section{Precision、Recall 与 F1}\label{precisionrecall-ux4e0e-f1}
+\subsection{Precision、Recall 与 F1}\label{precisionrecall-ux4e0e-f1}
 
 对类别 \(c\)：
 
@@ -356,7 +362,7 @@ Accuracy 直观反映整体分类正确率，但在 none 占 85.24\% 的情况�
   \(FN_c\)：类别 \(c\) 被错误预测为其他类别的数量。
 \end{itemize}
 
-\section{Macro-F1}\label{macro-f1}
+\subsection{Macro-F1}\label{macro-f1}
 
 \[
 \mathrm{MacroF1}=\frac{1}{C}\sum_{c=1}^{C}\mathrm{F1}_c
@@ -366,7 +372,7 @@ Accuracy 直观反映整体分类正确率，但在 none 占 85.24\% 的情况�
 
 Macro-F1 适合衡量模型是否同时照顾少数类，是本项目最重要的评价指标之一。
 
-\section{Weighted-F1}\label{weighted-f1}
+\subsection{Weighted-F1}\label{weighted-f1}
 
 \[
 \mathrm{WeightedF1}=
@@ -375,7 +381,7 @@ Macro-F1 适合衡量模型是否同时照顾少数类，是本项目最重要�
 
 Weighted-F1 按类别样本数加权，更接近总体业务样本分布，但仍然会受 none 多数类影响。
 
-\section{本项目的指标使用原则}\label{ux672cux9879ux76eeux7684ux6307ux6807ux4f7fux7528ux539fux5219}
+\subsection{本项目的指标使用原则}\label{ux672cux9879ux76eeux7684ux6307ux6807ux4f7fux7528ux539fux5219}
 
 本项目同时报告三项指标：
 
@@ -401,14 +407,14 @@ Weighted-F1 按类别样本数加权，更接近总体业务样本分布，但�
 
 这样可以避免为了提高极少数类指标而过度牺牲总体准确率。
 
-\chapter{系统总体结构}\label{ux7cfbux7edfux603bux4f53ux7ed3ux6784}
+\chapter{方法体系与模型设计}\label{ux7cfbux7edfux603bux4f53ux7ed3ux6784}
 
-主方案由三个并行分类分支和一个概率级融合模块组成。
+主方案由三个并行分类分支和一个概率级融合模块组成。其中，Swin-Large 学习高层空间表征，LightGBM 与 ExtraTrees 使用 77 维几何特征，轻量 WaferCNN 作为受限权重辅助分支参与课程消融。
 
 \begin{figure}
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig04_model_pipeline.png}
-\caption{主方案模型结构。Swin-Large 负责学习高层空间表征，LightGBM 与 ExtraTrees 使用 77 维几何特征，轻量 WaferCNN 作为受限权重辅助分支参与课程消融。}
+\caption{主方案模型结构。}
 \end{figure}
 
 
@@ -419,6 +425,20 @@ Weighted-F1 按类别样本数加权，更接近总体业务样本分布，但�
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
   >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\caption{主方案三类分类分支的能力对比}\label{tab:branch_complementarity} \\
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+分支
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+主要能力
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+优势
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+局限
+\end{minipage} \\
+\midrule
+\endfirsthead
+\caption[]{主方案三类分类分支的能力对比（续）}\\
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 分支
@@ -438,23 +458,23 @@ LightGBM 几何分支 & 建模手工几何统计之间的非线性关系 & 对�
 ExtraTrees 几何分支 & 通过随机化树结构获得不同决策边界 & 稳定、并行、高效，错误模式不同 & 对 Scratch、Loc 等复杂边界较弱 \\
 \end{longtable}
 
-\chapter{输入预处理与数据增强}\label{ux8f93ux5165ux9884ux5904ux7406ux4e0eux6570ux636eux589eux5f3a}
+\section{输入预处理与数据增强}\label{ux8f93ux5165ux9884ux5904ux7406ux4e0eux6570ux636eux589eux5f3a}
 
-\section{离散数值裁剪}\label{ux79bbux6563ux6570ux503cux88c1ux526a}
+\subsection{离散数值裁剪}\label{ux79bbux6563ux6570ux503cux88c1ux526a}
 
-原始晶圆矩阵统一裁剪至：
+原始晶圆矩阵统一裁剪至 0、1、2 三种取值，分别对应晶圆外、正常和失效状态，以防止旧数据格式或异常值影响后续处理。
 
-\begin{verbatim}
-0, 1, 2
-\end{verbatim}
-
-防止旧数据格式或异常值影响后续处理。
-
-\section{Palette 三通道编码}\label{palette-ux4e09ux901aux9053ux7f16ux7801}
+\subsection{Palette 三通道编码}\label{palette-ux4e09ux901aux9053ux7f16ux7801}
 
 为适配 ImageNet 预训练模型\cite{deng2009imagenet}，将离散类别映射为三通道伪彩色：
 
 \begin{longtable}{rl}
+\caption{晶圆离散状态的 Palette 三通道编码}\label{tab:palette_encoding} \\
+\toprule
+原始值 & RGB \\
+\midrule
+\endfirsthead
+\caption[]{晶圆离散状态的 Palette 三通道编码（续）}\\
 \toprule
 原始值 & RGB \\
 \midrule
@@ -477,19 +497,13 @@ ExtraTrees 几何分支 & 通过随机化树结构获得不同决策边界 & 稳
   避免单通道复制后类别差异不够明显。
 \end{itemize}
 
-\section{尺寸统一}\label{ux5c3aux5bf8ux7edfux4e00}
+\subsection{尺寸统一}\label{ux5c3aux5bf8ux7edfux4e00}
 
-Swin-Large 分支输入尺寸为：
-
-\begin{verbatim}
-224 × 224
-\end{verbatim}
-
-主方案使用最近邻插值将原始矩阵调整为固定尺寸。最近邻插值不会像双线性插值那样制造介于 0/1/2 之间的虚假类别。
+Swin-Large 分支输入尺寸固定为 \(224\times224\)。主方案使用最近邻插值将原始矩阵调整为固定尺寸。最近邻插值不会像双线性插值那样制造介于 0/1/2 之间的虚假类别。
 
 主方案当前实现直接将非正方形矩阵拉伸为正方形，尚未先补边保持原始长宽比。补充方案已实现 pad 模式，可作为后续预处理消融的比较对象。
 
-\section{ImageNet 标准化}\label{imagenet-ux6807ux51c6ux5316}
+\subsection{ImageNet 标准化}\label{imagenet-ux6807ux51c6ux5316}
 
 伪彩色输入使用 ImageNet 均值和标准差进行标准化：
 
@@ -503,7 +517,7 @@ Swin-Large 分支输入尺寸为：
 
 其目的是使输入尺度与预训练阶段保持一致。
 
-\section{D4 对称增强}\label{d4-ux5bf9ux79f0ux589eux5f3a}
+\subsection{D4 对称增强}\label{d4-ux5bf9ux79f0ux589eux5f3a}
 
 晶圆通常近似圆形，缺陷类别在旋转或镜像后语义通常不发生变化。类似的几何变换也常用于图像增强和晶圆图谱分类\cite{shorten2019augmentation,jeong2023wafer}。因此训练时随机应用 D4 对称群中的八种操作：
 
@@ -516,29 +530,23 @@ Swin-Large 分支输入尺寸为：
 
 该增强方式具有明确的物理合理性，比任意透视变换、颜色扰动等自然图像增强更适合晶圆图。
 
-\section{随机局部擦除}\label{ux968fux673aux5c40ux90e8ux64e6ux9664}
+\subsection{随机局部擦除}\label{ux968fux673aux5c40ux90e8ux64e6ux9664}
 
-配置：
+随机局部擦除参数 random\_die\_dropout 设为 0.01，即训练时有 1\% 概率随机擦除约占图像边长 3\%～8\% 的矩形区域，用于提高模型对少量缺失、噪声或局部测试异常的鲁棒性。
 
-\begin{verbatim}
-random_die_dropout = 0.01
-\end{verbatim}
+\section{Swin-Large 深度学习分支}\label{swin-large-ux6df1ux5ea6ux5b66ux4e60ux5206ux652f}
 
-有 1\% 概率随机擦除约占图像边长 3\%～8\% 的矩形区域，用于提高模型对少量缺失、噪声或局部测试异常的鲁棒性。
+\subsection{模型配置}\label{ux6a21ux578bux914dux7f6e}
 
-\chapter{Swin-Large 深度学习分支}\label{swin-large-ux6df1ux5ea6ux5b66ux4e60ux5206ux652f}
-
-\section{模型配置}\label{ux6a21ux578bux914dux7f6e}
-
-模型名称：
-
-\begin{verbatim}
-swin_large_patch4_window7_224.ms_in22k_ft_in1k
-\end{verbatim}
-
-主要信息：
+模型名称为 swin\_large\_patch4\_window7\_224.ms\_in22k\_ft\_in1k，主要信息如下：
 
 \begin{longtable}{ll}
+\caption{Swin-Large 分支主要配置}\label{tab:swin_config} \\
+\toprule
+项目 & 配置 \\
+\midrule
+\endfirsthead
+\caption[]{Swin-Large 分支主要配置（续）}\\
 \toprule
 项目 & 配置 \\
 \midrule
@@ -555,7 +563,7 @@ swin_large_patch4_window7_224.ms_in22k_ft_in1k
 每折 epoch & 16 \\
 \end{longtable}
 
-\section{Swin Transformer 的核心思想}\label{swin-transformer-ux7684ux6838ux5fc3ux601dux60f3}
+\subsection{Swin Transformer 的核心思想}\label{swin-transformer-ux7684ux6838ux5fc3ux601dux60f3}
 
 传统 Vision Transformer 通常对全局图像 token 做自注意力，计算复杂度随 token 数量平方增长。Swin Transformer 将注意力限制在局部窗口中，并在相邻层使用移位窗口，使不同窗口的信息能够逐步交换\cite{liu2021swin}。
 
@@ -575,19 +583,13 @@ swin_large_patch4_window7_224.ms_in22k_ft_in1k
   可以直接利用大规模自然图像预训练参数。
 \end{enumerate}
 
-\section{分类头}\label{ux5206ux7c7bux5934}
+\subsection{分类头}\label{ux5206ux7c7bux5934}
 
-预训练模型最后的分类层被替换为九分类输出层，并在分类头前设置：
+预训练模型最后的分类层被替换为九分类输出层，并在分类头前设置 Dropout = 0.20，用于减少过拟合。
 
-\begin{verbatim}
-Dropout = 0.20
-\end{verbatim}
+\subsection{类别不平衡处理}\label{ux7c7bux522bux4e0dux5e73ux8861ux5904ux7406}
 
-用于减少过拟合。
-
-\section{类别不平衡处理}\label{ux7c7bux522bux4e0dux5e73ux8861ux5904ux7406}
-
-\subsection{WeightedRandomSampler}\label{weightedrandomsampler}
+\subsubsection{WeightedRandomSampler}\label{weightedrandomsampler}
 
 训练时采用带放回的加权采样：
 
@@ -595,13 +597,7 @@ Dropout = 0.20
 w_c=\left(\frac{1}{n_c}\right)^{p}
 \]
 
-主实验：
-
-\begin{verbatim}
-p = 0.35
-\end{verbatim}
-
-与完全逆频率采样相比，0.35 次幂是一种温和重平衡：
+主实验采用 \(p=0.35\)。与完全逆频率采样相比，0.35 次幂是一种温和重平衡：
 
 \begin{itemize}
 \item
@@ -612,7 +608,7 @@ p = 0.35
   保留一定真实类别分布信息。
 \end{itemize}
 
-\subsection{Effective Number 类别权重}\label{effective-number-ux7c7bux522bux6743ux91cd}
+\subsubsection{Effective Number 类别权重}\label{effective-number-ux7c7bux522bux6743ux91cd}
 
 类别权重依据 Effective Number 思想计算\cite{cui2019effective}：
 
@@ -620,28 +616,23 @@ p = 0.35
 w_c=\frac{1-\beta}{1-\beta^{n_c}}
 \]
 
-主实验配置：
+主实验设置 \(\beta=0.995\)，并将最大权重限制为 4.0。之后将权重归一化，使平均权重为 1。
 
-\begin{verbatim}
-β = 0.995
-最大权重 = 4.0
-\end{verbatim}
+\subsubsection{标签平滑}\label{ux6807ux7b7eux5e73ux6ed1}
 
-之后将权重归一化，使平均权重为 1。
+标签平滑系数设为 0.04，可以降低模型对训练标签的过度确信，对边界模糊的 Loc、Edge-Loc 和 Scratch 类尤其有帮助。
 
-\subsection{标签平滑}\label{ux6807ux7b7eux5e73ux6ed1}
-
-\begin{verbatim}
-label_smoothing = 0.04
-\end{verbatim}
-
-标签平滑可以降低模型对训练标签的过度确信，对边界模糊的 Loc、Edge-Loc 和 Scratch 类尤其有帮助。
-
-\section{优化器与学习率}\label{ux4f18ux5316ux5668ux4e0eux5b66ux4e60ux7387}
+\subsection{优化器与学习率}\label{ux4f18ux5316ux5668ux4e0eux5b66ux4e60ux7387}
 
 使用 AdamW：
 
 \begin{longtable}{lr}
+\caption{Swin-Large 分支优化器与学习率配置}\label{tab:swin_optimizer} \\
+\toprule
+配置 & 数值 \\
+\midrule
+\endfirsthead
+\caption[]{Swin-Large 分支优化器与学习率配置（续）}\\
 \toprule
 配置 & 数值 \\
 \midrule
@@ -667,15 +658,9 @@ Warmup & 2 epochs \\
 \left(1+\cos(\pi t/T)\right)
 \]
 
-\section{Batch 与显存策略}\label{batch-ux4e0eux663eux5b58ux7b56ux7565}
+\subsection{Batch 与显存策略}\label{batch-ux4e0eux663eux5b58ux7b56ux7565}
 
-\begin{verbatim}
-batch_size = 16
-grad_accum_steps = 4
-有效 batch size = 64
-\end{verbatim}
-
-通过梯度累积，在显存允许的单步 batch size 下模拟更大的有效批量。
+训练时单步 batch\_size 为 16，grad\_accum\_steps 为 4，因此有效 batch size 为 64。通过梯度累积，可以在显存允许的单步 batch size 下模拟更大的有效批量。
 
 其他配置：
 
@@ -694,23 +679,29 @@ grad_accum_steps = 4
   支持中断恢复。
 \end{itemize}
 
-\section{最优模型选择}\label{ux6700ux4f18ux6a21ux578bux9009ux62e9}
+\subsection{最优模型选择}\label{ux6700ux4f18ux6a21ux578bux9009ux62e9}
 
 每一折训练 16 个 epoch，按照验证集 Weighted-F1 保存最优模型。
 
 采用 Weighted-F1 而非纯 Accuracy，可以在保持总体表现的同时，适度关注少数类；相比直接以 Macro-F1 选择，它对极少样本类别的偶然波动更稳定。
 
-\chapter{轻量 WaferCNN 与 TTA8 概率源}\label{ux8f7bux91cf-wafercnn-ux4e0e-tta8-ux6982ux7387ux6e90}
+\section{轻量 WaferCNN 与 TTA8 概率源}\label{ux8f7bux91cf-wafercnn-ux4e0e-tta8-ux6982ux7387ux6e90}
 
 为满足课程对 CNN 模型的要求，并为最终融合提供不同于 Transformer 和树模型的归纳偏置，本项目额外训练了轻量 WaferCNN 分支。晶圆图谱中的局部团簇、边缘缺陷和线状划痕天然适合卷积核捕捉，已有晶圆图谱研究也表明 CNN 与几何变换增强对失效模式分类具有实际价值\cite{nakazawa2018cnn,jeong2023wafer}。
 
-\section{模型结构}\label{ux6a21ux578bux7ed3ux6784}
+\subsection{模型结构}\label{ux6a21ux578bux7ed3ux6784}
 
 WaferCNN 是项目代码中自定义的轻量卷积网络，输入为 128×128 的三通道伪彩色晶圆图。网络不使用 ImageNet 预训练，而是从头训练，以便形成与 Swin-Large 不同的局部纹理和邻域结构偏置。
 
 模型结构如下：
 
 \begin{longtable}{>{\raggedright\arraybackslash}p{0.16\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}>{\raggedright\arraybackslash}p{0.35\textwidth}}
+\caption{轻量 WaferCNN 网络结构}\label{tab:wafercnn_architecture} \\
+\toprule
+模块 & 配置 & 作用 \\
+\midrule
+\endfirsthead
+\caption[]{轻量 WaferCNN 网络结构（续）}\\
 \toprule
 模块 & 配置 & 作用 \\
 \midrule
@@ -728,11 +719,17 @@ Stage 4 & 288 通道，2 个残差 SE block，stride 2 & 聚合高层空间模�
 
 其中残差块内部包含两个 3×3 卷积和一个 Squeeze-and-Excitation 注意力门控。该设计比 Swin-Large 小得多，但保留了卷积网络对平移邻域和局部连续结构的偏好。
 
-\section{训练协议}\label{ux8badux7ec3ux534fux8bae}
+\subsection{训练协议}\label{ux8badux7ec3ux534fux8bae}
 
 WaferCNN 复用与主方案完全相同的开发集五折 OOF 协议：每一折只在对应训练折上训练，并只对未见过的验证折输出概率；封存集预测则由五个折模型分别推理后取平均。主要训练配置如下：
 
 \begin{longtable}{ll}
+\caption{轻量 WaferCNN 训练配置}\label{tab:wafercnn_training_config} \\
+\toprule
+项目 & 配置 \\
+\midrule
+\endfirsthead
+\caption[]{轻量 WaferCNN 训练配置（续）}\\
 \toprule
 项目 & 配置 \\
 \midrule
@@ -760,7 +757,7 @@ Label Smoothing & 0.02 \\
 
 与 Swin-Large 不同，WaferCNN 的监控指标直接使用 Macro-F1。这是因为该分支本身不是最终强基线，而是为少数类和边界样本提供补充证据。
 
-\section{OOF 生成方式}\label{oof-ux751fux6210ux65b9ux5f0f}
+\subsection{OOF 生成方式}\label{oof-ux751fux6210ux65b9ux5f0f}
 
 普通 WaferCNN 概率源记为 \(\mathbf{p}_{CNN}\)。它的 OOF 生成流程为：
 
@@ -781,6 +778,12 @@ Label Smoothing & 0.02 \\
 提交包中保留了五折普通 WaferCNN 验证汇总，结果如下：
 
 \begin{longtable}{lrrr}
+\caption{轻量 WaferCNN 五折验证结果}\label{tab:wafercnn_fold_results} \\
+\toprule
+Fold & Accuracy & Macro-F1 & Weighted-F1 \\
+\midrule
+\endfirsthead
+\caption[]{轻量 WaferCNN 五折验证结果（续）}\\
 \toprule
 Fold & Accuracy & Macro-F1 & Weighted-F1 \\
 \midrule
@@ -797,11 +800,17 @@ Fold & Accuracy & Macro-F1 & Weighted-F1 \\
 
 这些指标低于 Swin-Large，但已经显著高于只依赖多数类先验的基线，说明轻量 CNN 能够学习到有效的晶圆局部结构。更重要的是，它的错误模式与 Swin-Large 和几何树模型不同，因此可以在融合阶段贡献互补概率。
 
-\section{TTA8 概率源}\label{tta8-ux6982ux7387ux6e90}
+\subsection{TTA8 概率源}\label{tta8-ux6982ux7387ux6e90}
 
 除普通推理外，项目还使用同一组 WaferCNN checkpoint 生成 \(\mathbf{p}_{CNN\_TTA8}\)。TTA8 使用 D4 对称群中的八种变换，对同一样本重复推理并平均 logits：
 
 \begin{longtable}{ll}
+\caption{TTA8 推理使用的 D4 几何变换}\label{tab:tta8_transforms} \\
+\toprule
+编号 & 变换 \\
+\midrule
+\endfirsthead
+\caption[]{TTA8 推理使用的 D4 几何变换（续）}\\
 \toprule
 编号 & 变换 \\
 \midrule
@@ -820,28 +829,25 @@ Fold & Accuracy & Macro-F1 & Weighted-F1 \\
 
 代码实现中，forward\_tta 对八个变换后的 batch 分别前向传播，先平均 logits，再进行 Softmax。这样做保留了模型在不同几何视角下的相对置信度，比对最终硬标签投票更细致。TTA8 概率源由 scripts/predict\_checkpoint\_tta\_source.py 生成，普通 CNN 概率源与 TTA8 源均参与 OOF 融合搜索和封存集一次性应用。
 
-需要说明的是，当前提交包为减小体积，只保留了普通 WaferCNN 五折验证汇总和最终融合汇总，没有保留 \(\mathbf{p}_{CNN}\) 与 \(\mathbf{p}_{CNN\_TTA8}\) 两个单源的完整封存预测 CSV。因此本报告不单独捏造 CNN TTA8 的封存单源 Accuracy 或 Macro-F1；若需要复算，可在完整输出目录下运行同一评估脚本读取：
-
-\begin{verbatim}
-outputs/course_cnn_aux_v1/oof/round2_wafer_cnn_128_aux_seed42_tta8/
-outputs/course_cnn_aux_v1/holdout/round2_wafer_cnn_128_aux_seed42_tta8/
-\end{verbatim}
+需要说明的是，当前提交包为减小体积，只保留了普通 WaferCNN 五折验证汇总和最终融合汇总，没有保留 \(\mathbf{p}_{CNN}\) 与 \(\mathbf{p}_{CNN\_TTA8}\) 两个单源的完整封存预测 CSV。因此本报告不单独捏造 CNN TTA8 的封存单源 Accuracy 或 Macro-F1；若需要复算，可在完整输出目录下运行同一评估脚本读取 outputs/course\_cnn\_aux\_v1/oof/round2\_wafer\_cnn\_128\_aux\_seed42\_tta8/ 与 outputs/course\_cnn\_aux\_v1/holdout/round2\_wafer\_cnn\_128\_aux\_seed42\_tta8/。
 
 在最终七源 OOF 搜索中，普通 WaferCNN 权重为 0.0470，WaferCNN TTA8 权重为 0.3857。该现象不表示 CNN 单分支强于 Swin-Large，而是说明经 TTA8 平滑后的 CNN 概率在若干边界样本上与 Swin-Large、几何模型和伪标签几何源形成互补。
 
-\chapter{77 维晶圆几何特征}\label{ux7ef4ux6676ux5706ux51e0ux4f55ux7279ux5f81}
+\section{77 维晶圆几何特征}\label{ux7ef4ux6676ux5706ux51e0ux4f55ux7279ux5f81}
 
 深度模型通过图像学习特征，而几何分支直接从原始晶圆矩阵提取具有明确物理含义的统计量。这样可以保留 resize 之前的原始行列结构。
 
-全部特征维度为：
+全部特征维度为 77 维。
 
-\begin{verbatim}
-77
-\end{verbatim}
-
-\section{基础尺寸与密度特征：5 维}\label{ux57faux7840ux5c3aux5bf8ux4e0eux5bc6ux5ea6ux7279ux5f815-ux7ef4}
+\subsection{基础尺寸与密度特征：5 维}\label{ux57faux7840ux5c3aux5bf8ux4e0eux5bc6ux5ea6ux7279ux5f815-ux7ef4}
 
 \begin{longtable}{ll}
+\caption{基础尺寸与密度特征}\label{tab:basic_density_features} \\
+\toprule
+特征 & 含义 \\
+\midrule
+\endfirsthead
+\caption[]{基础尺寸与密度特征（续）}\\
 \toprule
 特征 & 含义 \\
 \midrule
@@ -855,7 +861,7 @@ outputs/course_cnn_aux_v1/holdout/round2_wafer_cnn_128_aux_seed42_tta8/
 缺陷密度 & 失效芯粒数占晶圆内部芯粒数比例 \\
 \end{longtable}
 
-\section{行、列及对角投影：12 维}\label{ux884cux5217ux53caux5bf9ux89d2ux6295ux5f7112-ux7ef4}
+\subsection{行、列及对角投影：12 维}\label{ux884cux5217ux53caux5bf9ux89d2ux6295ux5f7112-ux7ef4}
 
 分别统计：
 
@@ -901,11 +907,17 @@ outputs/course_cnn_aux_v1/holdout/round2_wafer_cnn_128_aux_seed42_tta8/
   缺陷是否具有明显方向性。
 \end{itemize}
 
-\section{连通域特征：6 维}\label{ux8fdeux901aux57dfux7279ux5f816-ux7ef4}
+\subsection{连通域特征：6 维}\label{ux8fdeux901aux57dfux7279ux5f816-ux7ef4}
 
 对失效芯粒使用八邻域连通规则，提取：
 
 \begin{longtable}{ll}
+\caption{连通域特征定义}\label{tab:connected_component_features} \\
+\toprule
+特征 & 含义 \\
+\midrule
+\endfirsthead
+\caption[]{连通域特征定义（续）}\\
 \toprule
 特征 & 含义 \\
 \midrule
@@ -922,7 +934,7 @@ outputs/course_cnn_aux_v1/holdout/round2_wafer_cnn_128_aux_seed42_tta8/
 
 该组特征对 Loc、Scratch、Random 区分十分重要。
 
-\section{缺陷中心与半径统计：12 维}\label{ux7f3aux9677ux4e2dux5fc3ux4e0eux534aux5f84ux7edfux8ba112-ux7ef4}
+\subsection{缺陷中心与半径统计：12 维}\label{ux7f3aux9677ux4e2dux5fc3ux4e0eux534aux5f84ux7edfux8ba112-ux7ef4}
 
 首先根据晶圆内部区域计算晶圆中心 \((c_x,c_y)\) 和最大半径 \(r_{\max}\)，再将失效点坐标归一化：
 
@@ -977,7 +989,7 @@ r=\sqrt{d_x^2+d_y^2}
   是否覆盖整个晶圆。
 \end{itemize}
 
-\section{协方差与形状特征：3 维}\label{ux534fux65b9ux5deeux4e0eux5f62ux72b6ux7279ux5f813-ux7ef4}
+\subsection{协方差与形状特征：3 维}\label{ux534fux65b9ux5deeux4e0eux5f62ux72b6ux7279ux5f813-ux7ef4}
 
 对归一化缺陷坐标计算二维协方差矩阵，并进行特征值分解：
 
@@ -992,7 +1004,7 @@ r=\sqrt{d_x^2+d_y^2}
 
 如果最大/最小特征值比很高，说明缺陷可能呈细长方向分布，有利于识别 Scratch。
 
-\section{缺陷包围盒：3 维}\label{ux7f3aux9677ux5305ux56f4ux76d23-ux7ef4}
+\subsection{缺陷包围盒：3 维}\label{ux7f3aux9677ux5305ux56f4ux76d23-ux7ef4}
 
 提取：
 
@@ -1005,7 +1017,7 @@ r=\sqrt{d_x^2+d_y^2}
   包围盒面积占比。
 \end{itemize}
 
-\section{径向直方图：10 维}\label{ux5f84ux5411ux76f4ux65b9ux56fe10-ux7ef4}
+\subsection{径向直方图：10 维}\label{ux5f84ux5411ux76f4ux65b9ux56fe10-ux7ef4}
 
 将归一化半径划分为 10 个区间，统计缺陷在各半径区间中的比例。
 
@@ -1022,7 +1034,7 @@ r=\sqrt{d_x^2+d_y^2}
   Near-full 在多个半径区间均有较高响应。
 \end{itemize}
 
-\section{角向直方图：16 维}\label{ux89d2ux5411ux76f4ux65b9ux56fe16-ux7ef4}
+\subsection{角向直方图：16 维}\label{ux89d2ux5411ux76f4ux65b9ux56fe16-ux7ef4}
 
 将角度划分为 16 个扇区，统计缺陷在不同方向的比例。
 
@@ -1039,7 +1051,7 @@ r=\sqrt{d_x^2+d_y^2}
   描述局部团簇的角位置。
 \end{itemize}
 
-\section{径向带缺陷密度：10 维}\label{ux5f84ux5411ux5e26ux7f3aux9677ux5bc6ux5ea610-ux7ef4}
+\subsection{径向带缺陷密度：10 维}\label{ux5f84ux5411ux5e26ux7f3aux9677ux5bc6ux5ea610-ux7ef4}
 
 将晶圆从中心到边缘划分为 10 个径向带，计算：
 
@@ -1060,9 +1072,15 @@ r=\sqrt{d_x^2+d_y^2}
 
 因此，它可以减少不同半径带面积不同带来的影响。
 
-\section{维度核对}\label{ux7ef4ux5ea6ux6838ux5bf9}
+\subsection{维度核对}\label{ux7ef4ux5ea6ux6838ux5bf9}
 
 \begin{longtable}{lr}
+\caption{77 维几何特征维度核对}\label{tab:geometry_dimension_check} \\
+\toprule
+特征组 & 维度 \\
+\midrule
+\endfirsthead
+\caption[]{77 维几何特征维度核对（续）}\\
 \toprule
 特征组 & 维度 \\
 \midrule
@@ -1081,20 +1099,28 @@ r=\sqrt{d_x^2+d_y^2}
 \textbf{合计} & \textbf{77} \\
 \end{longtable}
 
-\begin{figure}
+这些特征覆盖尺寸密度、投影、连通域、径向/角向分布和包围盒等结构信息，用于补充深度模型在 resize 后可能丢失的原始几何细节。
+
+\begin{figure}[ht]
 \centering
-\includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig05_geometry_feature_groups.png}
-\caption{77 维几何特征的组成。特征组覆盖尺寸密度、投影、连通域、径向/角向分布和包围盒等结构信息，用于补充深度模型在 resize 后可能丢失的原始几何细节。}
+\includegraphics[width=0.88\textwidth]{figures/fig05_geometry_feature_groups.png}
+\caption{77 维几何特征组成。}
 \end{figure}
 
 
-\chapter{几何分类器}\label{ux51e0ux4f55ux5206ux7c7bux5668}
+\section{几何分类器}\label{ux51e0ux4f55ux5206ux7c7bux5668}
 
-\section{LightGBM}\label{lightgbm}
+\subsection{LightGBM}\label{lightgbm}
 
 LightGBM 是基于梯度提升树的高效实现，适合处理中等维度结构化特征和非线性交互\cite{ke2017lightgbm}。本项目几何分支的主要参数如下：
 
 \begin{longtable}{lr}
+\caption{LightGBM 几何分支主要参数}\label{tab:lightgbm_params} \\
+\toprule
+参数 & 数值 \\
+\midrule
+\endfirsthead
+\caption[]{LightGBM 几何分支主要参数（续）}\\
 \toprule
 参数 & 数值 \\
 \midrule
@@ -1114,11 +1140,17 @@ L2 正则 & 0.20 \\
 
 LightGBM 通过梯度提升逐步拟合前一轮残差，适合学习不同几何特征之间复杂的非线性交互。
 
-\section{ExtraTrees}\label{extratrees}
+\subsection{ExtraTrees}\label{extratrees}
 
 主要参数：
 
 \begin{longtable}{lr}
+\caption{ExtraTrees 几何分支主要参数}\label{tab:extratrees_params} \\
+\toprule
+参数 & 数值 \\
+\midrule
+\endfirsthead
+\caption[]{ExtraTrees 几何分支主要参数（续）}\\
 \toprule
 参数 & 数值 \\
 \midrule
@@ -1134,7 +1166,7 @@ Min Samples Leaf & 1 \\
 
 ExtraTrees 在节点切分中引入更强随机性\cite{geurts2006extratrees}。虽然单独表现低于 LightGBM，但它可能提供不同的错误模式，从而提高融合多样性。
 
-\section{几何分支的五折训练}\label{ux51e0ux4f55ux5206ux652fux7684ux4e94ux6298ux8badux7ec3}
+\subsection{几何分支的五折训练}\label{ux51e0ux4f55ux5206ux652fux7684ux4e94ux6298ux8badux7ec3}
 
 每一折：
 
@@ -1150,9 +1182,9 @@ ExtraTrees 在节点切分中引入更强随机性\cite{geurts2006extratrees}。
   对封存集则使用完整开发集重新训练一个几何模型，再输出封存概率。
 \end{enumerate}
 
-\chapter{概率融合与决策校准}\label{ux6982ux7387ux878dux5408ux4e0eux51b3ux7b56ux6821ux51c6}
+\section{概率融合与决策校准}\label{ux6982ux7387ux878dux5408ux4e0eux51b3ux7b56ux6821ux51c6}
 
-\section{基础加权融合}\label{ux57faux7840ux52a0ux6743ux878dux5408}
+\subsection{基础加权融合}\label{ux57faux7840ux52a0ux6743ux878dux5408}
 
 最终增强融合使用七个概率源：
 
@@ -1193,6 +1225,12 @@ w_i\ge 0,\qquad \sum_i w_i=1
 最终锁定权重为：
 
 \begin{longtable}{lr}
+\caption{增强融合系统的概率源权重}\label{tab:fusion_weights} \\
+\toprule
+分支 & 权重 \\
+\midrule
+\endfirsthead
+\caption[]{增强融合系统的概率源权重（续）}\\
 \toprule
 分支 & 权重 \\
 \midrule
@@ -1208,7 +1246,7 @@ WaferCNN & 0.047002 \\
 WaferCNN TTA8 & 0.385740 \\
 \end{longtable}
 
-\section{类别偏置}\label{ux7c7bux522bux504fux7f6e}
+\subsection{类别偏置}\label{ux7c7bux522bux504fux7f6e}
 
 加权概率转为对数分数：
 
@@ -1227,6 +1265,12 @@ s_c=\log(p_c+\epsilon)
 锁定偏置为：
 
 \begin{longtable}{lr}
+\caption{增强融合系统的类别偏置}\label{tab:class_bias} \\
+\toprule
+类别 & 偏置 \\
+\midrule
+\endfirsthead
+\caption[]{增强融合系统的类别偏置（续）}\\
 \toprule
 类别 & 偏置 \\
 \midrule
@@ -1247,13 +1291,14 @@ Scratch & 0.050000 \\
 \begin{figure}
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig06_fusion_weights_bias.png}
-\caption{OOF 锁定的融合权重与类别偏置。增强融合中 CNN TTA8、Swin-Large 和伪标签 ExtraTrees 几何源权重较高，说明不同概率源在边界样本上具有互补性。}
+\caption{OOF 锁定的融合权重与类别偏置。}
 \end{figure}
 
+从权重分配看，CNN TTA8、Swin-Large 和伪标签 ExtraTrees 几何源的权重较高，说明不同概率源在边界样本上具有互补性。
 
 类别偏置并不改变模型参数，而是在决策阶段调整不同类别的相对先验。
 
-\section{类别对覆盖规则}\label{ux7c7bux522bux5bf9ux8986ux76d6ux89c4ux5219}
+\subsection{类别对覆盖规则}\label{ux7c7bux522bux5bf9ux8986ux76d6ux89c4ux5219}
 
 系统在 OOF 混淆矩阵上检查高频误分类对，并搜索少量概率比阈值规则。例如：
 
@@ -1276,13 +1321,13 @@ Scratch & 0.050000 \\
 
 这些规则在 OOF 上只影响极少样本，其作用类似局部决策边界微调。由于规则具有验证集适配风险，报告中不应将其描述为普遍规律，而应视为一种受约束的后处理实验。
 
-\section{OOF 搜索融合的必要性}\label{ux4e3aux4ec0ux4e48ux5fc5ux987bux4f7fux7528-oof-ux641cux7d22ux878dux5408}
+\subsection{OOF 搜索融合的必要性}\label{ux4e3aux4ec0ux4e48ux5fc5ux987bux4f7fux7528-oof-ux641cux7d22ux878dux5408}
 
 如果直接使用训练集预测搜索融合权重，模型对训练样本的过拟合会导致权重失真。OOF 确保每个样本的概率来自未使用该样本训练的模型，更接近真实推理状态。
 
 如果使用最终封存集搜索权重，则封存集将不再是独立测试集。因此，本项目只使用 OOF 搜索，封存集只应用锁定参数。
 
-\chapter{实验结果}\label{ux5b9eux9a8cux7ed3ux679c}
+\chapter{实验结果与错误分析}\label{ux5b9eux9a8cux7ed3ux679c}
 
 \section{Swin-Large 五折结果}\label{swin-large-ux4e94ux6298ux7ed3ux679c}
 
@@ -1292,6 +1337,22 @@ Scratch & 0.050000 \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.2000}}@{}}
+\caption{Swin-Large 五折 OOF 结果}\label{tab:swin_fold_oof} \\
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedleft
+Fold
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+样本数
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Macro-F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Weighted-F1
+\end{minipage} \\
+\midrule
+\endfirsthead
+\caption[]{Swin-Large 五折 OOF 结果（续）}\\
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedleft
 Fold
@@ -1321,6 +1382,12 @@ Weighted-F1
 \section{几何分支 OOF 结果}\label{ux51e0ux4f55ux5206ux652f-oof-ux7ed3ux679c}
 
 \begin{longtable}{lrrr}
+\caption{几何分支 OOF 结果}\label{tab:geometry_oof_results} \\
+\toprule
+模型 & Accuracy & Macro-F1 & Weighted-F1 \\
+\midrule
+\endfirsthead
+\caption[]{几何分支 OOF 结果（续）}\\
 \toprule
 模型 & Accuracy & Macro-F1 & Weighted-F1 \\
 \midrule
@@ -1340,6 +1407,20 @@ ExtraTrees，77维 & 96.6407\% & 82.5296\% & 96.2787\% \\
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}
   >{\raggedleft\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2667}}@{}}
+\caption{开发集 OOF 融合方案对比}\label{tab:oof_blend_results} \\
+\toprule
+\begin{minipage}[b]{\linewidth}\raggedright
+方法
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Accuracy
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Macro-F1
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedleft
+Weighted-F1
+\end{minipage} \\
+\midrule
+\endfirsthead
+\caption[]{开发集 OOF 融合方案对比（续）}\\
 \toprule
 \begin{minipage}[b]{\linewidth}\raggedright
 方法
@@ -1377,6 +1458,12 @@ OOF 结果说明几何分支、CNN TTA 概率和伪标签几何源均提供了�
 \section{封存留出集结果}\label{ux5c01ux5b58ux7559ux51faux96c6ux7ed3ux679c}
 
 \begin{longtable}{lrrr}
+\caption{封存留出集模型结果对比}\label{tab:holdout_results} \\
+\toprule
+方法 & Accuracy & Macro-F1 & Weighted-F1 \\
+\midrule
+\endfirsthead
+\caption[]{封存留出集模型结果对比（续）}\\
 \toprule
 方法 & Accuracy & Macro-F1 & Weighted-F1 \\
 \midrule
@@ -1393,7 +1480,7 @@ LightGBM 几何分支 & 96.6809\% & 85.1145\% & 96.8026\% \\
 \begin{figure}
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig07_metric_comparison.png}
-\caption{OOF 搜索阶段与封存集阶段的指标对比。增强融合在 OOF 上显著提高 Macro-F1，并在封存集上同时超过 Swin-Large 单分支的 Accuracy 与 Macro-F1。}
+\caption{OOF 搜索阶段与封存集阶段的指标对比。}
 \end{figure}
 
 
@@ -1419,7 +1506,15 @@ LightGBM 几何分支 & 96.6809\% & 85.1145\% & 96.8026\% \\
 
 \section{最终融合系统逐类结果}\label{ux6700ux7ec8ux878dux5408ux7cfbux7edfux9010ux7c7bux7ed3ux679c}
 
+下表中，Support 表示封存集中对应类别的样本数，Macro Avg 为九个类别的算术平均。
+
 \begin{longtable}{lrrrr}
+\caption{最终增强融合系统封存集逐类结果}\label{tab:final_per_class} \\
+\toprule
+类别 & Precision & Recall & F1 & Support \\
+\midrule
+\endfirsthead
+\caption[]{最终增强融合系统封存集逐类结果（续）}\\
 \toprule
 类别 & Precision & Recall & F1 & Support \\
 \midrule
@@ -1441,6 +1536,12 @@ Scratch & 88.2353\% & 81.5900\% & 84.7826\% & 239 \\
 \section{Swin-Large 单分支逐类结果}\label{swin-large-ux5355ux5206ux652fux9010ux7c7bux7ed3ux679c}
 
 \begin{longtable}{lrrr}
+\caption{Swin-Large 单分支封存集逐类结果}\label{tab:swin_per_class} \\
+\toprule
+类别 & Precision & Recall & F1 \\
+\midrule
+\endfirsthead
+\caption[]{Swin-Large 单分支封存集逐类结果（续）}\\
 \toprule
 类别 & Precision & Recall & F1 \\
 \midrule
@@ -1489,29 +1590,25 @@ Scratch & 88.3929\% & 82.8452\% & 85.5292\% \\
 \begin{figure}
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig08_class_performance.png}
-\caption{封存集逐类性能。融合系统的困难主要集中在 Loc、Edge-Loc 和 Scratch，这些类别的边界更依赖弱缺陷强度、径向位置和线状结构。}
+\caption{封存集逐类性能。}
 \end{figure}
 
 
-\chapter{混淆矩阵与错误分析}\label{ux6df7ux6dc6ux77e9ux9635ux4e0eux9519ux8befux5206ux6790}
+\section{混淆矩阵与错误分析}\label{ux6df7ux6dc6ux77e9ux9635ux4e0eux9519ux8befux5206ux6790}
 
-\section{最终融合系统总错误数}\label{ux6700ux7ec8ux878dux5408ux7cfbux7edfux603bux9519ux8befux6570}
+\subsection{最终融合系统总错误数}\label{ux6700ux7ec8ux878dux5408ux7cfbux7edfux603bux9519ux8befux6570}
 
-封存集共：
+封存集共有 34,588 个样本，其中错误样本 522 个。
 
-\begin{verbatim}
-34,588 个样本
-\end{verbatim}
-
-错误样本：
-
-\begin{verbatim}
-522 个
-\end{verbatim}
-
-\section{主要误分类对}\label{ux4e3bux8981ux8befux5206ux7c7bux5bf9}
+\subsection{主要误分类对}\label{ux4e3bux8981ux8befux5206ux7c7bux5bf9}
 
 \begin{longtable}{llr}
+\caption{封存集主要误分类对}\label{tab:major_errors} \\
+\toprule
+真实类别 & 错误预测 & 数量 \\
+\midrule
+\endfirsthead
+\caption[]{封存集主要误分类对（续）}\\
 \toprule
 真实类别 & 错误预测 & 数量 \\
 \midrule
@@ -1534,11 +1631,12 @@ Edge-Loc & Loc & 12 \\
 \begin{figure}
 \centering
 \includegraphics[width=0.88\textwidth,height=0.50\textheight,keepaspectratio]{figures/fig09_holdout_confusion.png}
-\caption{最终融合系统在封存集上的混淆矩阵和主要误分类对。错误主要来自弱缺陷被判为 none，以及 Loc 与 Edge-Loc 的边界混淆。}
+\caption{最终融合系统在封存集上的混淆矩阵和主要误分类对。}
 \end{figure}
 
+从混淆矩阵看，错误主要来自弱缺陷被判为 none，以及 Loc 与 Edge-Loc 的边界混淆。
 
-\section{\texorpdfstring{none 与弱缺陷的混淆}{none 与弱缺陷的混淆}}\label{none-ux4e0eux5f31ux7f3aux9677ux7684ux6df7ux6dc6}
+\subsection{\texorpdfstring{none 与弱缺陷的混淆}{none 与弱缺陷的混淆}}\label{none-ux4e0eux5f31ux7f3aux9677ux7684ux6df7ux6dc6}
 
 部分 Loc、Edge-Loc 和 Scratch 样本只有少量失效点，模式不够明显，与无明显模式的 none 边界模糊。
 
@@ -1552,7 +1650,7 @@ Edge-Loc & Loc & 12 \\
   图像中存在``缺陷强度连续变化''，但标签是离散类别。
 \end{enumerate}
 
-\section{\texorpdfstring{Loc 与 Edge-Loc}{Loc 与 Edge-Loc}}\label{loc-ux4e0e-edge-loc}
+\subsection{\texorpdfstring{Loc 与 Edge-Loc}{Loc 与 Edge-Loc}}\label{loc-ux4e0e-edge-loc}
 
 两者都表现为局部聚集，主要差别是聚集位置是否靠近边缘。当缺陷团簇位于中间半径区域时，边界容易模糊。
 
@@ -1569,7 +1667,7 @@ Edge-Loc & Loc & 12 \\
   设计中心到边缘的连续辅助回归任务。
 \end{itemize}
 
-\section{\texorpdfstring{Scratch}{Scratch}}\label{scratch}
+\subsection{\texorpdfstring{Scratch}{Scratch}}\label{scratch}
 
 Scratch Recall 提升到 81.59\%，但仍低于多数其他缺陷类。原因可能包括：
 
@@ -1599,7 +1697,7 @@ Scratch Recall 提升到 81.59\%，但仍低于多数其他缺陷类。原因可
   对 Scratch 进行困难样本挖掘。
 \end{itemize}
 
-\section{\texorpdfstring{Near-full}{Near-full}}\label{near-full}
+\subsection{\texorpdfstring{Near-full}{Near-full}}\label{near-full}
 
 Near-full 只有 30 个封存样本，模型识别正确 29 个。F1 很高，但统计不确定性也较大。不能仅根据单次高 F1 断言该类已经完全解决。
 
@@ -1650,6 +1748,12 @@ Swin-Large 同时具备：
 最终增强融合的 OOF 权重为：
 
 \begin{longtable}{lr}
+\caption{最终增强融合 OOF 权重解释表}\label{tab:analysis_fusion_weights} \\
+\toprule
+概率源 & 权重 \\
+\midrule
+\endfirsthead
+\caption[]{最终增强融合 OOF 权重解释表（续）}\\
 \toprule
 概率源 & 权重 \\
 \midrule
@@ -1680,9 +1784,90 @@ WaferCNN TTA8 & 0.3857 \\
 
 因此，CNN TTA 概率源在最终系统中作为互补证据源参与融合，而不是仅作为课程要求中的辅助模型。
 
-\chapter{补充展示：官方划分下的大模型全量微调}\label{ux8865ux5145ux5c55ux793aux5b98ux65b9ux5212ux5206ux4e0bux7684ux5927ux6a21ux578bux4e0eux51e0ux4f55ux878dux5408}
+\chapter{创新、局限与后续研究}\label{chap:innovation-value-limits}
 
-本章作为补充实验，分析官方划分下的分布偏移与大模型表现；其指标不与主方案直接数值排名。
+本项目旨在建立一套可靠、无泄漏的晶圆缺陷识别方案，其核心贡献体现在评估协议重构、多维特征互补以及严谨的结果呈现三个层面。
+
+\section{核心创新与研究价值}
+
+\begin{itemize}
+\item
+  \textbf{基于批次隔离的可靠评估协议。} 针对传统随机划分引发的数据泄漏隐患，本项目严格按照晶圆生产批次（lotName）进行数据隔离，并构建了独立封存的测试集。这一设计有效避免了模型对特定批次特征的过拟合，使其评估指标能真实反映模型在新批次数据上的泛化能力。
+\item
+  \textbf{深度表征与几何拓扑特征的优势互补。} 本系统并未单一依赖深度学习黑盒，而是将 Swin-Large 提取的高维语义特征与基于原始晶圆矩阵提取的 77 维几何统计特征（涵盖半径、边缘、连通域和方向结构）深度融合。这种结合有效弥补了深度模型在处理离散晶圆拓扑时的局部信息丢失，实现了错误模式层面的显著互补。
+\item
+  \textbf{基于折外预测（OOF）的无泄漏融合策略。} 融合系统的权重分配、类别偏置及决策规则均严格基于交叉验证的折外预测进行搜索。该策略完全切断了训练集内部预测与封存集信息对融合参数的干扰，确保了模型融合的严谨性。
+\item
+  \textbf{应对类别极度不平衡的多维评价体系。} 鉴于晶圆缺陷数据存在的极端长尾分布，本研究摒弃了单一的准确率导向，采用 Accuracy、Macro-F1、Weighted-F1 以及逐类详细指标的综合评估体系，全面且客观地量化了模型在少数类样本上的真实性能。
+\end{itemize}
+
+\section{研究局限性}
+
+尽管上述设计提升了系统的稳健性并界定了结论的适用范围，但当前方案仍存在以下局限：
+
+\begin{itemize}
+\item
+  \textbf{缺乏模型不确定性量化。} 当前系统主要输出点估计结果，尚未引入置信区间（如 Bootstrap 95\% 区间）、模型校准误差（ECE）或预测熵等不确定性度量。在实际高风险制造环境中，可靠的置信度估计往往与分类精度同等重要。
+\item
+  \textbf{计算复杂度与部署成本偏高。} 五折 Swin-Large 分支的训练与推理均需庞大的计算资源（总计约 1.95 亿参数 × 5），显著高于轻量级 CNN。对于算力受限或对延迟敏感的边缘检测设备，该方案亟需引入知识蒸馏、模型剪枝或轻量化网络替代策略。
+\end{itemize}
+
+\section{后续研究与改进方向}\label{ux540eux7eedux6539ux8fdbux65b9ux5411}
+
+针对当前系统的局限性及晶圆缺陷识别中的深层挑战，后续工作将聚焦于预处理优化、先验结构建模、融合鲁棒性提升以及半监督范式的纵深探索。
+
+\begin{itemize}
+\item
+  \textbf{保真预处理与几何一致性消融。} 探索不同图像缩放策略（如直接拉伸与动态 padding 补边后缩放）对晶圆原始长宽比的破坏程度，定量评估这些预处理操作对形状敏感类别（如局部型 Loc 和划痕型 Scratch）特征提取的实质性影响。
+\item
+  \textbf{基于几何属性约束的多任务学习。} 在核心的九分类任务外，引入缺陷平均半径、边缘占比、特定缺陷方向及线状特征等辅助回归任务。通过多任务损失联合优化，促使深度模型内化并学习到更丰富的物理几何先验。
+\item
+  \textbf{极坐标系下的空间建模。} 鉴于晶圆固有的圆形拓扑属性，将笛卡尔坐标系的晶圆图谱映射至极坐标系。这种变换有望将径向分布的复杂特征（如圆环型 Donut 和边缘环型 Edge-Ring）转化为对卷积操作更友好的平移不变特征。
+\item
+  \textbf{决策层融合算法的鲁棒性演进。} 在现有简单加权融合的基础上，进一步对比与引入非负逻辑回归、Dirichlet 校准（Dirichlet Calibration）、嵌套 OOF 堆叠（Nested OOF Stacking）等高级集成策略，旨在降低模型在分布外样本上的置信度偏差。
+\item
+  \textbf{\texorpdfstring{长尾与困难样本（Loc / Scratch）的针对性优化}{针对 Loc 和 Scratch 的困难样本建模}。} 针对识别瓶颈类别，拟引入方向敏感的骨架特征提取或高分辨率局部分支。同时，可结合困难样本挖掘（Hard Example Mining）、局部 Focal Loss 以及类别原型对比学习，以强化类间决策边界。
+\item
+  \textbf{无泄漏半监督学习框架的扩展。} 在当前高置信度伪标签策略的基础上，引入 Mean Teacher 或 FixMatch 等一致性正则化框架。该过程将严格实施数据隔离：确保伪标签仅由对应的折内训练数据生成，杜绝任何形式的跨折传播或封存集数据泄漏，实现更纯粹的半监督知识吸收。
+\end{itemize}
+
+\chapter{项目工作总结}\label{ux9879ux76eeux5de5ux4f5cux603bux7ed3}
+
+\noindent\textbf{成员分工。}
+
+SA24002048 宫传彬：代码编写与调试。
+
+SA25219165 丁嘉俊：报告整理与撰写。
+
+BZ25013001 张敬烨：PPT 制作与汇报。
+
+\noindent\textbf{项目总结。}
+
+增强融合系统在 34,588 个未参与调参的封存样本上取得：
+
+\begin{itemize}
+\item
+  Accuracy = 98.4908\%；
+\item
+  Macro-F1 = 93.0466\%；
+\item
+  Weighted-F1 = 98.4784\%。
+\end{itemize}
+
+
+
+本文完成了一套面向 WM-811K/LSWMD 九分类任务的晶圆缺陷识别系统。项目针对严重类别不平衡和批次相关性问题，设计了按 lotName 隔离的 20\% 封存留出集与五折分层分组 OOF 协议，从实验设计层面降低了数据泄漏和结果高估风险。
+
+方法上，项目以 1.95 亿参数的预训练 Swin-Large 为视觉主干，同时从原始晶圆矩阵提取 77 维几何统计，并使用 LightGBM 与 ExtraTrees 建立领域特征分支。随后加入轻量 WaferCNN、CNN TTA8 概率源和高置信伪标签几何源。所有概率源通过受 Accuracy 下限约束的 OOF 权重搜索、类别偏置和少量局部决策规则进行融合。
+
+从结果看，增强融合系统在独立封存集上同时提高了总体 Accuracy 和 Macro-F1，说明深度视觉表征、领域几何特征、轻量 CNN 与伪标签增强之间存在有效互补。与此同时，报告明确了缺少不确定性估计和计算资源较高两项主要局限。总体而言，本项目形成了从数据协议、模型训练、概率融合、误差分析到可复现说明的完整课程设计闭环。
+
+\cleardoublepage
+\appendix
+
+\chapter{补充实验：官方划分下的大模型全量微调}\label{ux8865ux5145ux5c55ux793aux5b98ux65b9ux5212ux5206ux4e0bux7684ux5927ux6a21ux578bux4e0eux51e0ux4f55ux878dux5408}
+
+本附录作为补充实验，分析官方划分下的分布偏移与大模型表现；其指标不与主方案直接数值排名。
 
 \section{补充实验协议}\label{ux8865ux5145ux5b9eux9a8cux534fux8bae}
 
@@ -1723,15 +1908,15 @@ WaferCNN TTA8 & 0.3857 \\
 
 \section{DINOv2-Giant 全量微调}\label{dinov2-giant-ux5168ux91cfux5faeux8c03}
 
-DINOv2 是一种大规模自监督视觉表征学习方法\cite{oquab2023dinov2}。本项目用其 Giant 规模模型做补充实验，模型为：
-
-\begin{verbatim}
-vit_giant_patch14_reg4_dinov2.lvd142m
-\end{verbatim}
-
-主要配置：
+DINOv2 是一种大规模自监督视觉表征学习方法\cite{oquab2023dinov2}。本项目用其 Giant 规模模型做补充实验，模型为 vit\_giant\_patch14\_reg4\_dinov2.lvd142m，主要配置如下：
 
 \begin{longtable}{lr}
+\caption{DINOv2-Giant 补充实验主要配置}\label{tab:dinov2_config} \\
+\toprule
+项目 & 数值 \\
+\midrule
+\endfirsthead
+\caption[]{DINOv2-Giant 补充实验主要配置（续）}\\
 \toprule
 项目 & 数值 \\
 \midrule
@@ -1754,6 +1939,12 @@ Backbone 学习率 & \(5\times10^{-7}\) \\
 官方 Test 结果：
 
 \begin{longtable}{rrr}
+\caption{DINOv2-Giant 官方 Test 总体结果}\label{tab:dinov2_test_summary} \\
+\toprule
+Accuracy & Macro-F1 & Weighted-F1 \\
+\midrule
+\endfirsthead
+\caption[]{DINOv2-Giant 官方 Test 总体结果（续）}\\
 \toprule
 Accuracy & Macro-F1 & Weighted-F1 \\
 \midrule
@@ -1766,6 +1957,12 @@ Accuracy & Macro-F1 & Weighted-F1 \\
 逐类 F1：
 
 \begin{longtable}{lr}
+\caption{DINOv2-Giant 官方 Test 逐类 F1}\label{tab:dinov2_per_class} \\
+\toprule
+类别 & F1 \\
+\midrule
+\endfirsthead
+\caption[]{DINOv2-Giant 官方 Test 逐类 F1（续）}\\
 \toprule
 类别 & F1 \\
 \midrule
@@ -1809,54 +2006,7 @@ Scratch & 65.3666\% \\
 本项目验证了模型容量、任务归纳偏置和领域知识之间的关系，说明在特定工业场景下，模型不是越大越好。
 \end{quote}
 
-\chapter{项目创新点、研究价值与局限性}\label{chap:innovation-value-limits}
-
-本项目旨在建立一套可靠、无泄漏的晶圆缺陷识别方案，其核心贡献体现在评估协议重构、多维特征互补以及严谨的结果呈现三个层面。
-
-\section{核心创新与研究价值}
-
-\begin{itemize}
-\item
-  \textbf{基于批次隔离的可靠评估协议。} 针对传统随机划分引发的数据泄漏隐患，本项目严格按照晶圆生产批次（lotName）进行数据隔离，并构建了独立封存的测试集。这一设计有效避免了模型对特定批次特征的过拟合，使其评估指标能真实反映模型在新批次数据上的泛化能力。
-\item
-  \textbf{深度表征与几何拓扑特征的优势互补。} 本系统并未单一依赖深度学习黑盒，而是将 Swin-Large 提取的高维语义特征与基于原始晶圆矩阵提取的 77 维几何统计特征（涵盖半径、边缘、连通域和方向结构）深度融合。这种结合有效弥补了深度模型在处理离散晶圆拓扑时的局部信息丢失，实现了错误模式层面的显著互补。
-\item
-  \textbf{基于折外预测（OOF）的无泄漏融合策略。} 融合系统的权重分配、类别偏置及决策规则均严格基于交叉验证的折外预测进行搜索。该策略完全切断了训练集内部预测与封存集信息对融合参数的干扰，确保了模型融合的严谨性。
-\item
-  \textbf{应对类别极度不平衡的多维评价体系。} 鉴于晶圆缺陷数据存在的极端长尾分布，本研究摒弃了单一的准确率导向，采用 Accuracy、Macro-F1、Weighted-F1 以及逐类详细指标的综合评估体系，全面且客观地量化了模型在少数类样本上的真实性能。
-\end{itemize}
-
-\section{研究局限性}
-
-尽管上述设计提升了系统的稳健性并界定了结论的适用范围，但当前方案仍存在以下局限：
-
-\begin{itemize}
-\item
-  \textbf{缺乏模型不确定性量化。} 当前系统主要输出点估计结果，尚未引入置信区间（如 Bootstrap 95\% 区间）、模型校准误差（ECE）或预测熵等不确定性度量。在实际高风险制造环境中，可靠的置信度估计往往与分类精度同等重要。
-\item
-  \textbf{计算复杂度与部署成本偏高。} 五折 Swin-Large 分支的训练与推理均需庞大的计算资源（总计约 1.95 亿参数 × 5），显著高于轻量级 CNN。对于算力受限或对延迟敏感的边缘检测设备，该方案亟需引入知识蒸馏、模型剪枝或轻量化网络替代策略。
-\end{itemize}
-
-\chapter{后续研究与改进方向}\label{ux540eux7eedux6539ux8fdbux65b9ux5411}
-
-针对当前系统的局限性及晶圆缺陷识别中的深层挑战，后续工作将聚焦于预处理优化、先验结构建模、融合鲁棒性提升以及半监督范式的纵深探索。
-
-\begin{itemize}
-\item
-  \textbf{保真预处理与几何一致性消融。} 探索不同图像缩放策略（如直接拉伸与动态 padding 补边后缩放）对晶圆原始长宽比的破坏程度，定量评估这些预处理操作对形状敏感类别（如局部型 Loc 和划痕型 Scratch）特征提取的实质性影响。
-\item
-  \textbf{基于几何属性约束的多任务学习。} 在核心的九分类任务外，引入缺陷平均半径、边缘占比、特定缺陷方向及线状特征等辅助回归任务。通过多任务损失联合优化，促使深度模型内化并学习到更丰富的物理几何先验。
-\item
-  \textbf{极坐标系下的空间建模。} 鉴于晶圆固有的圆形拓扑属性，将笛卡尔坐标系的晶圆图谱映射至极坐标系。这种变换有望将径向分布的复杂特征（如圆环型 Donut 和边缘环型 Edge-Ring）转化为对卷积操作更友好的平移不变特征。
-\item
-  \textbf{决策层融合算法的鲁棒性演进。} 在现有简单加权融合的基础上，进一步对比与引入非负逻辑回归、Dirichlet 校准（Dirichlet Calibration）、嵌套 OOF 堆叠（Nested OOF Stacking）等高级集成策略，旨在降低模型在分布外样本上的置信度偏差。
-\item
-  \textbf{\texorpdfstring{长尾与困难样本（Loc / Scratch）的针对性优化}{针对 Loc 和 Scratch 的困难样本建模}。} 针对识别瓶颈类别，拟引入方向敏感的骨架特征提取或高分辨率局部分支。同时，可结合困难样本挖掘（Hard Example Mining）、局部 Focal Loss 以及类别原型对比学习，以强化类间决策边界。
-\item
-  \textbf{无泄漏半监督学习框架的扩展。} 在当前高置信度伪标签策略的基础上，引入 Mean Teacher 或 FixMatch 等一致性正则化框架。该过程将严格实施数据隔离：确保伪标签仅由对应的折内训练数据生成，杜绝任何形式的跨折传播或封存集数据泄漏，实现更纯粹的半监督知识吸收。
-\end{itemize}
-
-\chapter{可复现性说明与关键结果文件}\label{chap:reproducibility-results}
+\chapter{可复现性说明}\label{chap:reproducibility-results}
 
 本项目保留了从数据划分、模型训练、概率生成、融合搜索到报告导出的完整命令链。主方案位于 main\_method/，补充方案位于 supplementary\_experiment/，数据集文件为 dataset/LSWMD.pkl。
 
@@ -1965,34 +2115,3 @@ outputs/course_strict_holdout_v3/report/holdout/predictions.csv
 
 outputs/course_strict_holdout_v3/blend/best/blend_summary.json
 \end{verbatim}
-
-\chapter{项目工作总结}\label{ux9879ux76eeux5de5ux4f5cux603bux7ed3}
-
-\noindent\textbf{成员分工。}
-
-SA24002048 宫传彬：代码编写与调试。
-
-SA25219165 丁嘉俊：报告整理与撰写。
-
-BZ25013001 张敬烨：PPT 制作与汇报。
-
-\noindent\textbf{项目总结。}
-
-增强融合系统在 34,588 个未参与调参的封存样本上取得：
-
-\begin{itemize}
-\item
-  Accuracy = 98.4908\%；
-\item
-  Macro-F1 = 93.0466\%；
-\item
-  Weighted-F1 = 98.4784\%。
-\end{itemize}
-
-
-
-本文完成了一套面向 WM-811K/LSWMD 九分类任务的晶圆缺陷识别系统。项目针对严重类别不平衡和批次相关性问题，设计了按 lotName 隔离的 20\% 封存留出集与五折分层分组 OOF 协议，从实验设计层面降低了数据泄漏和结果高估风险。
-
-方法上，项目以 1.95 亿参数的预训练 Swin-Large 为视觉主干，同时从原始晶圆矩阵提取 77 维几何统计，并使用 LightGBM 与 ExtraTrees 建立领域特征分支。随后加入轻量 WaferCNN、CNN TTA8 概率源和高置信伪标签几何源。所有概率源通过受 Accuracy 下限约束的 OOF 权重搜索、类别偏置和少量局部决策规则进行融合。
-
-从结果看，增强融合系统在独立封存集上同时提高了总体 Accuracy 和 Macro-F1，说明深度视觉表征、领域几何特征、轻量 CNN 与伪标签增强之间存在有效互补。与此同时，报告明确了缺少不确定性估计和计算资源较高两项主要局限。总体而言，本项目形成了从数据协议、模型训练、概率融合、误差分析到可复现说明的完整课程设计闭环。
