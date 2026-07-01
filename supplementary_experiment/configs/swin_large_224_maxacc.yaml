@@ -1,0 +1,50 @@
+data: ../dataset/LSWMD.pkl
+out_dir: outputs/swin_large_224_maxacc
+
+# Swin-Large，约 195M 参数；224 输入训练速度明显快于 384 Large。
+model: swin_large_patch4_window7_224.ms_in22k_ft_in1k
+pretrained: true
+head_dropout: 0.20
+
+image_size: 224
+resize_mode: pad
+input_mode: palette
+normalize: imagenet
+val_ratio: 0.1
+
+epochs: 40
+batch_size: 16
+grad_accum_steps: 4
+eval_batch_size: 32
+workers: 32
+seed: 42
+
+lr: 0.000025
+head_lr_factor: 10.0
+min_lr_factor: 0.03
+weight_decay: 0.05
+warmup_epochs: 4
+label_smoothing: 0.04
+
+class_weight_beta: 0.995
+max_class_weight: 4.0
+weighted_sampler: true
+sampler_power: 0.35
+
+mixup_alpha: 0.0
+random_die_dropout: 0.01
+grad_clip: 1.0
+amp: true
+
+tta_val: 1
+tta_test: 8
+test_every: 0
+monitor_metric: weighted_f1
+
+resume: ""
+pseudo_label_csv: ""
+pseudo_label_min_conf: 0.995
+train_on_all_labeled: false
+limit_train: 0
+limit_val: 0
+limit_test: 0

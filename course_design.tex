@@ -1,0 +1,184 @@
+% !TeX encoding = UTF-8
+% !TeX program = xelatex
+
+\documentclass[degree=bachelor,language=chinese,fontset=windows,numbers,oneside,arabic]{ustcthesis}
+
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{calc}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{enumitem}
+\usepackage{caption}
+\usepackage{xcolor}
+\usepackage{hyperref}
+
+\graphicspath{{figures/}}
+\hypersetup{
+  colorlinks = true,
+  linkcolor  = black,
+  citecolor  = black,
+  urlcolor   = black
+}
+\urlstyle{same}
+
+\ustcsetup{
+  title       = {基于批次安全验证与深度特征-几何特征融合的晶圆缺陷分类},
+  title*      = {Wafer Defect Classification Based on Batch-Safe Validation and Deep-Feature/Geometric-Feature Fusion},
+  author      = {宫传彬、丁嘉俊、张敬烨},
+  author*     = {Chuanbin Gong, Jiajun Ding, Jingye Zhang},
+  department  = {请填写院系},
+  speciality  = {请填写专业},
+  student-id  = {SA24002048; SA25219165; BZ25013001},
+  supervisor  = {请填写指导教师},
+  date        = {2026-06-30},
+  keywords    = {晶圆图谱缺陷识别; WM-811K; Swin Transformer; 几何特征; LightGBM; 类别不平衡; 分组交叉验证; 模型融合},
+  keywords*   = {Wafer map defect recognition; WM-811K; Swin Transformer; Geometric features; LightGBM; Class imbalance; Group cross-validation; Model ensemble},
+  math-font   = xits
+}
+
+\newcommand{\courseName}{神经网络及其应用}
+\ctexset{
+  section = {
+    format = \sffamily\fontsize{15bp}{27.5bp}\selectfont,
+  },
+}
+\newcommand{\reportTitle}{基于批次安全验证与深度特征-几何特征融合的晶圆缺陷分类}
+\newcommand{\reportSubtitle}{WM-811K/LSWMD 九分类课程项目报告}
+\newcommand{\reportProject}{}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\setcounter{secnumdepth}{3}
+\setcounter{tocdepth}{2}
+
+\makeatletter
+\def\verbatim@font{\normalfont\rmfamily\small}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \def\ustc@hf@font{\fontsize{9bp}{11.7bp}\selectfont}%
+  \fancyhead[C]{\ustc@hf@font 中国科学技术大学课程设计报告}%
+  \fancyfoot[C]{\ustc@hf@font\thepage}%
+  \let\@mkboth\@gobbletwo
+  \let\chaptermark\@gobble
+  \let\sectionmark\@gobble
+}
+\pagestyle{plain}
+\makeatother
+
+
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  \vspace*{29.5bp}
+  \includegraphics{ustc-name-stxingkai.pdf}\par
+  \vspace{0.8bp}
+  {\sffamily\fontsize{56bp}{72.8bp}\selectfont 课程设计报告\par}
+  \vspace{52bp}
+  \textcolor{ustcblue}{\includegraphics[height=4.1cm]{ustc-badge.pdf}}\par
+  \vspace{43bp}
+  \parbox[t][115bp][t]{\textwidth}{
+    \centering\sffamily\bfseries\fontsize{26bp}{46.8bp}\selectfont
+    \reportTitle\par
+  }\par
+  \vfill
+  {\sffamily\fontsize{16bp}{24bp}\selectfont
+  \begin{tabular}{>{\sffamily}r@{\quad}>{\sffamily}l}
+    课程名称： & \courseName \\
+    成\qquad 员： & 宫传彬\quad SA24002048 \\
+              & 丁嘉俊\quad SA25219165 \\
+              & 张敬烨\quad BZ25013001 \\
+    完成日期： & 2026 年 6 月 30 日 \\
+  \end{tabular}\par}
+  \vspace{40bp}
+\end{titlepage}
+
+\frontmatter
+
+\begin{abstract}
+晶圆图谱缺陷分类是半导体制造过程中的典型质量检测任务。通过识别晶圆上失效芯粒的空间分布模式，可以辅助工程人员判断可能存在的设备异常、工艺漂移或局部污染问题。本文以 WM-811K/LSWMD 数据集为研究对象，完成 none、Center、Donut、Edge-Loc、Edge-Ring、Loc、Near-full、Random 和 Scratch 共九类晶圆图谱的自动分类。
+
+为提高实验结论的可信度，本项目设计了一套严格的批次安全评估协议：首先将全部 172,950 个有标签样本按照 lotName 分组，封存约 20\% 样本作为最终留出集；其余样本构成开发集，并继续进行五折分层分组交叉验证。模型方面，项目以 ImageNet-22K 预训练的 Swin-Large Transformer 为视觉主干，并融合 LightGBM、ExtraTrees、轻量 WaferCNN、CNN TTA8 概率源和高置信伪标签几何源。
+
+在开发集五折折外预测上，增强融合系统取得 98.5104\% Accuracy、93.0050\% Macro-F1 和 98.5000\% Weighted-F1。在完全封存、未参与模型选择的 34,588 个样本上，最终增强融合系统取得 98.4908\% Accuracy、93.0466\% Macro-F1 和 98.4784\% Weighted-F1。实验表明，批次安全划分、领域几何特征和深度视觉表征的互补融合能够提升晶圆缺陷分类的可信评估与综合性能。
+\end{abstract}
+
+\tableofcontents
+
+\mainmatter
+\input{chapters/wafer_defect_course_report}
+
+\cleardoublepage
+\begin{thebibliography}{99}
+
+\bibitem{wu2015wafermap}
+M.-J. Wu, J.-S. R. Jang, and J.-L. Chen.
+\newblock Wafer map failure pattern recognition and similarity ranking for large-scale data sets.
+\newblock \emph{IEEE Transactions on Semiconductor Manufacturing}, 28(1):1--12, 2015.
+\newblock doi: \url{https://doi.org/10.1109/TSM.2014.2364237}.
+
+\bibitem{nakazawa2018cnn}
+T. Nakazawa and D. V. Kulkarni.
+\newblock Wafer map defect pattern classification and image retrieval using convolutional neural network.
+\newblock \emph{IEEE Transactions on Semiconductor Manufacturing}, 31(2):309--314, 2018.
+
+\bibitem{jeong2023wafer}
+I. Jeong, S. Y. Lee, K. Park, and others.
+\newblock Wafer map failure pattern classification using geometric transformation-invariant convolutional neural network.
+\newblock \emph{Scientific Reports}, 13:8127, 2023.
+\newblock doi: \url{https://doi.org/10.1038/s41598-023-34147-2}.
+
+\bibitem{liu2021swin}
+Z. Liu, Y. Lin, Y. Cao, H. Hu, Y. Wei, Z. Zhang, S. Lin, and B. Guo.
+\newblock Swin Transformer: Hierarchical vision transformer using shifted windows.
+\newblock In \emph{Proceedings of the IEEE/CVF International Conference on Computer Vision}, pages 9992--10002, 2021.
+
+\bibitem{oquab2023dinov2}
+M. Oquab, T. Darcet, T. Moutakanni, H. Vo, M. Szafraniec, V. Khalidov, P. Fernandez, D. Haziza, F. Massa, A. El-Nouby, and others.
+\newblock DINOv2: Learning robust visual features without supervision.
+\newblock arXiv:2304.07193, 2023.
+\newblock \url{https://arxiv.org/abs/2304.07193}.
+
+\bibitem{ke2017lightgbm}
+G. Ke, Q. Meng, T. Finley, T. Wang, W. Chen, W. Ma, Q. Ye, and T.-Y. Liu.
+\newblock LightGBM: A highly efficient gradient boosting decision tree.
+\newblock In \emph{Advances in Neural Information Processing Systems}, volume 30, 2017.
+
+\bibitem{geurts2006extratrees}
+P. Geurts, D. Ernst, and L. Wehenkel.
+\newblock Extremely randomized trees.
+\newblock \emph{Machine Learning}, 63(1):3--42, 2006.
+\newblock doi: \url{https://doi.org/10.1007/s10994-006-6226-1}.
+
+\bibitem{cui2019effective}
+Y. Cui, M. Jia, T.-Y. Lin, Y. Song, and S. Belongie.
+\newblock Class-balanced loss based on effective number of samples.
+\newblock In \emph{Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition}, pages 9268--9277, 2019.
+
+\bibitem{deng2009imagenet}
+J. Deng, W. Dong, R. Socher, L.-J. Li, K. Li, and L. Fei-Fei.
+\newblock ImageNet: A large-scale hierarchical image database.
+\newblock In \emph{2009 IEEE Conference on Computer Vision and Pattern Recognition}, pages 248--255, 2009.
+
+\bibitem{pedregosa2011sklearn}
+F. Pedregosa, G. Varoquaux, A. Gramfort, V. Michel, B. Thirion, O. Grisel, M. Blondel, P. Prettenhofer, R. Weiss, V. Dubourg, and others.
+\newblock Scikit-learn: Machine learning in Python.
+\newblock \emph{Journal of Machine Learning Research}, 12:2825--2830, 2011.
+
+\bibitem{shorten2019augmentation}
+C. Shorten and T. M. Khoshgoftaar.
+\newblock A survey on image data augmentation for deep learning.
+\newblock \emph{Journal of Big Data}, 6:60, 2019.
+\newblock doi: \url{https://doi.org/10.1186/s40537-019-0197-0}.
+
+\bibitem{saqlain2019voting}
+M. Saqlain, B. Jargalsaikhan, and J. Y. Lee.
+\newblock A voting ensemble classifier for wafer map defect patterns identification in semiconductor manufacturing.
+\newblock \emph{IEEE Transactions on Semiconductor Manufacturing}, 32(2):171--182, 2019.
+
+\end{thebibliography}
+
+\end{document}

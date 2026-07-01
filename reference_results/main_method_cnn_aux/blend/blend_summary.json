@@ -1,0 +1,197 @@
+{
+  "source_names": [
+    "geometry_extratrees_f77_fast",
+    "geometry_extratrees_f77_fast_pseudo_w0.25",
+    "geometry_lgbm_f77_fast",
+    "geometry_lgbm_f77_fast_pseudo_w0.25",
+    "round1_swin_l_224_maxacc_fast_seed42",
+    "round2_wafer_cnn_128_aux_seed42",
+    "round2_wafer_cnn_128_aux_seed42_tta8"
+  ],
+  "accuracy_floor": 0.98,
+  "source_weight_floors": {},
+  "source_weight_caps": {},
+  "best": {
+    "name": "pair_overrides",
+    "accuracy": 0.9851042916407684,
+    "macro_f1": 0.9300500780546004,
+    "weighted_f1": 0.9850001345384786,
+    "params": {
+      "decision": "pair_overrides",
+      "base_decision": {
+        "decision": "class_bias",
+        "weights": [
+          0.03935341058698487,
+          0.21380730157251948,
+          0.007586128813488947,
+          0.03913798099401196,
+          0.2673726987434388,
+          0.04700233734007157,
+          0.38574014194948447
+        ],
+        "bias": [
+          -0.028124999999999956,
+          -0.4375,
+          -0.35,
+          -0.10937499999999994,
+          -0.2375,
+          -0.11249999999999996,
+          0.0,
+          0.0,
+          0.050000000000000044
+        ]
+      },
+      "rules": [
+        {
+          "from": "Donut",
+          "to": "Loc",
+          "ratio_threshold": 0.7558445240002512,
+          "affected": 9,
+          "source_confusion_count": 19
+        },
+        {
+          "from": "Scratch",
+          "to": "Edge-Loc",
+          "ratio_threshold": 0.7126983343293949,
+          "affected": 10,
+          "source_confusion_count": 8
+        },
+        {
+          "from": "Scratch",
+          "to": "Loc",
+          "ratio_threshold": 0.6437400024973268,
+          "affected": 19,
+          "source_confusion_count": 44
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "name": "pair_overrides",
+      "accuracy": 0.9851042916407684,
+      "macro_f1": 0.9300500780546004,
+      "weighted_f1": 0.9850001345384786,
+      "params": {
+        "decision": "pair_overrides",
+        "base_decision": {
+          "decision": "class_bias",
+          "weights": [
+            0.03935341058698487,
+            0.21380730157251948,
+            0.007586128813488947,
+            0.03913798099401196,
+            0.2673726987434388,
+            0.04700233734007157,
+            0.38574014194948447
+          ],
+          "bias": [
+            -0.028124999999999956,
+            -0.4375,
+            -0.35,
+            -0.10937499999999994,
+            -0.2375,
+            -0.11249999999999996,
+            0.0,
+            0.0,
+            0.050000000000000044
+          ]
+        },
+        "rules": [
+          {
+            "from": "Donut",
+            "to": "Loc",
+            "ratio_threshold": 0.7558445240002512,
+            "affected": 9,
+            "source_confusion_count": 19
+          },
+          {
+            "from": "Scratch",
+            "to": "Edge-Loc",
+            "ratio_threshold": 0.7126983343293949,
+            "affected": 10,
+            "source_confusion_count": 8
+          },
+          {
+            "from": "Scratch",
+            "to": "Loc",
+            "ratio_threshold": 0.6437400024973268,
+            "affected": 19,
+            "source_confusion_count": 44
+          }
+        ]
+      }
+    },
+    {
+      "name": "class_bias",
+      "accuracy": 0.9850609271331724,
+      "macro_f1": 0.9294489764562397,
+      "weighted_f1": 0.9849540701317551,
+      "params": {
+        "decision": "class_bias",
+        "weights": [
+          0.03935341058698487,
+          0.21380730157251948,
+          0.007586128813488947,
+          0.03913798099401196,
+          0.2673726987434388,
+          0.04700233734007157,
+          0.38574014194948447
+        ],
+        "bias": [
+          -0.028124999999999956,
+          -0.4375,
+          -0.35,
+          -0.10937499999999994,
+          -0.2375,
+          -0.11249999999999996,
+          0.0,
+          0.0,
+          0.050000000000000044
+        ]
+      }
+    },
+    {
+      "name": "weighted_argmax",
+      "accuracy": 0.9848151949234616,
+      "macro_f1": 0.9268798908143167,
+      "weighted_f1": 0.984729604020474,
+      "params": {
+        "decision": "argmax",
+        "weights": [
+          0.03935341058698487,
+          0.21380730157251948,
+          0.007586128813488947,
+          0.03913798099401196,
+          0.2673726987434388,
+          0.04700233734007157,
+          0.38574014194948447
+        ]
+      }
+    },
+    {
+      "name": "weighted_argmax",
+      "accuracy": 0.9848151949234616,
+      "macro_f1": 0.9268798908143167,
+      "weighted_f1": 0.984729604020474,
+      "params": {
+        "decision": "argmax",
+        "weights": [
+          0.03935341058698487,
+          0.21380730157251948,
+          0.007586128813488947,
+          0.03913798099401196,
+          0.2673726987434388,
+          0.04700233734007157,
+          0.38574014194948447
+        ]
+      }
+    }
+  ],
+  "prediction_csv": "main_method/outputs/course_cnn_aux_v1/blend/best/oof_predictions.csv",
+  "holdout_metrics": {
+    "accuracy": 0.9849080605990517,
+    "macro_f1": 0.9304656341840253,
+    "weighted_f1": 0.9847837528651594
+  }
+}

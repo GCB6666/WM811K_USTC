@@ -1,0 +1,15 @@
+dataset/LSWMD.pkl
+**/outputs/
+**/__pycache__/
+*.pyc
+*.pth
+*.pt
+*.joblib
+*.npz
+*.log
+
+# LaTeX build files
+*.aux
+*.toc
+*.out
+*.pdf

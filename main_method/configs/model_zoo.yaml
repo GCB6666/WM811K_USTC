@@ -1,0 +1,39 @@
+# Reference model keys implemented in scripts/course_max_macro_pipeline.py.
+# This file is documentation for reproducibility; the pipeline keeps matching
+# defaults internally so it can run without parsing external config.
+
+main_models:
+  - swin_l_224_maxacc_fast
+
+cnn_aux_models:
+  - wafer_cnn_128_aux
+
+heavy_models:
+  - swin_l_224
+  - swinv2_l_384
+  - convnextv2_huge_384
+  - maxvit_l_384
+  - eva02_l_448
+
+seeds:
+  default: [42]
+
+protocol:
+  name: all_labeled_group_holdout20_dev5_oof
+  primary_metric: macro_f1
+  folds: 5
+  seed: 20260617
+  data_source: ../dataset/LSWMD.pkl
+  holdout_ratio: 0.2
+  default_out_dir: outputs/course_cnn_aux_v1
+
+notes:
+  - The default run seals 20 percent for one final holdout evaluation.
+  - OOF metrics are used only for tuning; the final course metric is the sealed holdout metric.
+  - The base model plan is a fast Swin-L 224 + geometry OOF blend.
+  - The CNN auxiliary variant adds wafer_cnn_128_aux with a tiny capped blend weight.
+  - Heavy 384/448 models are available only through --model-keys heavy and are not part of the default plan.
+  - New CNN auxiliary outputs are written under outputs/course_cnn_aux_v1.
+  - The package-level dataset directory is used as the read-only data source.
+  - The CNN auxiliary variant can reuse existing base predictions under outputs/course_strict_holdout_v3.
+  - Use the smoke command before starting large model runs.

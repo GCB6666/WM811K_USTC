@@ -1,0 +1,171 @@
+{
+  "source_names": [
+    "geometry_extratrees_f77_fast",
+    "geometry_lgbm_f77_fast",
+    "round1_swin_l_224_maxacc_fast_seed42"
+  ],
+  "accuracy_floor": 0.98,
+  "best": {
+    "name": "pair_overrides",
+    "accuracy": 0.9837816741590899,
+    "macro_f1": 0.9245132506016761,
+    "weighted_f1": 0.983641233680805,
+    "params": {
+      "decision": "pair_overrides",
+      "base_decision": {
+        "decision": "class_bias",
+        "weights": [
+          0.2427831512497866,
+          0.2953434593355422,
+          0.461873389414671
+        ],
+        "bias": [
+          -0.09999999999999998,
+          -0.15624999999999994,
+          -0.16249999999999998,
+          -0.20624999999999993,
+          -0.00937499999999998,
+          0.0,
+          -0.04999999999999999,
+          0.0,
+          -0.006249999999999992
+        ]
+      },
+      "rules": [
+        {
+          "from": "Random",
+          "to": "none",
+          "ratio_threshold": 0.2834264920442585,
+          "affected": 14,
+          "source_confusion_count": 13
+        },
+        {
+          "from": "Loc",
+          "to": "Random",
+          "ratio_threshold": 0.9124247890240573,
+          "affected": 1,
+          "source_confusion_count": 18
+        },
+        {
+          "from": "Loc",
+          "to": "Random",
+          "ratio_threshold": 0.9003353504422495,
+          "affected": 1,
+          "source_confusion_count": 17
+        }
+      ]
+    }
+  },
+  "candidates": [
+    {
+      "name": "pair_overrides",
+      "accuracy": 0.9837816741590899,
+      "macro_f1": 0.9245132506016761,
+      "weighted_f1": 0.983641233680805,
+      "params": {
+        "decision": "pair_overrides",
+        "base_decision": {
+          "decision": "class_bias",
+          "weights": [
+            0.2427831512497866,
+            0.2953434593355422,
+            0.461873389414671
+          ],
+          "bias": [
+            -0.09999999999999998,
+            -0.15624999999999994,
+            -0.16249999999999998,
+            -0.20624999999999993,
+            -0.00937499999999998,
+            0.0,
+            -0.04999999999999999,
+            0.0,
+            -0.006249999999999992
+          ]
+        },
+        "rules": [
+          {
+            "from": "Random",
+            "to": "none",
+            "ratio_threshold": 0.2834264920442585,
+            "affected": 14,
+            "source_confusion_count": 13
+          },
+          {
+            "from": "Loc",
+            "to": "Random",
+            "ratio_threshold": 0.9124247890240573,
+            "affected": 1,
+            "source_confusion_count": 18
+          },
+          {
+            "from": "Loc",
+            "to": "Random",
+            "ratio_threshold": 0.9003353504422495,
+            "affected": 1,
+            "source_confusion_count": 17
+          }
+        ]
+      }
+    },
+    {
+      "name": "class_bias",
+      "accuracy": 0.9837527644873593,
+      "macro_f1": 0.9239016801731678,
+      "weighted_f1": 0.9836158239182483,
+      "params": {
+        "decision": "class_bias",
+        "weights": [
+          0.2427831512497866,
+          0.2953434593355422,
+          0.461873389414671
+        ],
+        "bias": [
+          -0.09999999999999998,
+          -0.15624999999999994,
+          -0.16249999999999998,
+          -0.20624999999999993,
+          -0.00937499999999998,
+          0.0,
+          -0.04999999999999999,
+          0.0,
+          -0.006249999999999992
+        ]
+      }
+    },
+    {
+      "name": "weighted_argmax",
+      "accuracy": 0.9836009887107732,
+      "macro_f1": 0.9217902387418341,
+      "weighted_f1": 0.983427259713798,
+      "params": {
+        "decision": "argmax",
+        "weights": [
+          0.2427831512497866,
+          0.2953434593355422,
+          0.461873389414671
+        ]
+      }
+    },
+    {
+      "name": "weighted_argmax",
+      "accuracy": 0.9836009887107732,
+      "macro_f1": 0.9217902387418341,
+      "weighted_f1": 0.983427259713798,
+      "params": {
+        "decision": "argmax",
+        "weights": [
+          0.2427831512497866,
+          0.2953434593355422,
+          0.461873389414671
+        ]
+      }
+    }
+  ],
+  "prediction_csv": "main_method/outputs/course_strict_holdout_v3/blend/best/oof_predictions.csv",
+  "holdout_metrics": {
+    "accuracy": 0.9844165606568752,
+    "macro_f1": 0.9266147781775715,
+    "weighted_f1": 0.984225806115426
+  }
+}

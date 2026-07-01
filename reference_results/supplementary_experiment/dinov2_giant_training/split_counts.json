@@ -1,0 +1,36 @@
+{
+  "train": {
+    "none": 33057,
+    "Center": 3116,
+    "Donut": 368,
+    "Edge-Loc": 2175,
+    "Edge-Ring": 7698,
+    "Loc": 1458,
+    "Near-full": 49,
+    "Random": 548,
+    "Scratch": 450
+  },
+  "val": {
+    "none": 3673,
+    "Center": 346,
+    "Donut": 41,
+    "Edge-Loc": 242,
+    "Edge-Ring": 856,
+    "Loc": 162,
+    "Near-full": 5,
+    "Random": 61,
+    "Scratch": 50
+  },
+  "test": {
+    "none": 110701,
+    "Center": 832,
+    "Donut": 146,
+    "Edge-Loc": 2772,
+    "Edge-Ring": 1126,
+    "Loc": 1973,
+    "Near-full": 95,
+    "Random": 257,
+    "Scratch": 693
+  },
+  "unlabeled": 638507
+}

@@ -1,0 +1,60 @@
+{
+  "protocol": "all_labeled_group_holdout20_dev5_oof",
+  "data_source": "dataset/LSWMD.pkl",
+  "root": "main_method/outputs/course_strict_holdout_v3",
+  "folds": 5,
+  "seed": 20260617,
+  "split_mode": "group",
+  "holdout_ratio_requested": 0.2,
+  "holdout_ratio_actual": 0.1999884359641515,
+  "class_names": [
+    "none",
+    "Center",
+    "Donut",
+    "Edge-Loc",
+    "Edge-Ring",
+    "Loc",
+    "Near-full",
+    "Random",
+    "Scratch"
+  ],
+  "counts": {
+    "none": 147431,
+    "Center": 4294,
+    "Donut": 555,
+    "Edge-Loc": 5189,
+    "Edge-Ring": 9680,
+    "Loc": 3593,
+    "Near-full": 149,
+    "Random": 866,
+    "Scratch": 1193
+  },
+  "dev_counts": {
+    "none": 117948,
+    "Center": 3435,
+    "Donut": 444,
+    "Edge-Loc": 4151,
+    "Edge-Ring": 7744,
+    "Loc": 2874,
+    "Near-full": 119,
+    "Random": 693,
+    "Scratch": 954
+  },
+  "holdout_counts": {
+    "none": 29483,
+    "Center": 859,
+    "Donut": 111,
+    "Edge-Loc": 1038,
+    "Edge-Ring": 1936,
+    "Loc": 719,
+    "Near-full": 30,
+    "Random": 173,
+    "Scratch": 239
+  },
+  "rows_labeled": 172950,
+  "rows_dev": 138362,
+  "rows_holdout": 34588,
+  "rows_unlabeled": 638507,
+  "limit_per_class": 0,
+  "note": "Strict course protocol: tune only on dev OOF; evaluate the sealed holdout once after all choices are fixed."
+}

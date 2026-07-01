@@ -1,0 +1,59 @@
+data: ../dataset/LSWMD.pkl
+out_dir: outputs/finetune_dinov2_giant_518_full
+
+# Aggressive run: full DINOv2 ViT-g/14 fine-tuning at 518px.
+# batch 8 can pass a one-step probe but is too close to the limit in the real
+# training loop. batch 4 keeps full fine-tuning while leaving runtime headroom.
+model: vit_giant_patch14_reg4_dinov2.lvd142m
+pretrained: true
+freeze_backbone: false
+grad_checkpointing: true
+head_dropout: 0.08
+
+image_size: 518
+resize_mode: pad
+input_mode: palette
+normalize: imagenet
+val_ratio: 0.1
+
+epochs: 10
+batch_size: 4
+grad_accum_steps: 16
+eval_batch_size: 4
+workers: 16
+seed: 57
+
+lr: 0.0000005
+head_lr_factor: 200.0
+min_lr_factor: 0.1
+weight_decay: 0.02
+warmup_epochs: 2
+label_smoothing: 0.03
+
+class_weight_beta: 0.995
+max_class_weight: 4.0
+weighted_sampler: true
+sampler_power: 0.35
+
+mixup_alpha: 0.0
+random_die_dropout: 0.01
+grad_clip: 0.3
+amp: true
+
+tta_val: 1
+tta_test: 8
+test_every: 0
+monitor_metric: accuracy
+
+resume: ""
+checkpoint_every_steps: 100
+resume_checkpoint_name: resume.pth
+pseudo_label_csv: ""
+pseudo_label_min_conf: 0.995
+train_on_all_labeled: false
+save_trainable_only: false
+save_optimizer: false
+save_resume_optimizer: true
+limit_train: 0
+limit_val: 0
+limit_test: 0

@@ -1,0 +1,46 @@
+{
+  "sources": [
+    "swin",
+    "geo"
+  ],
+  "metric": "accuracy",
+  "weights": {
+    "swin": 0.5070000290870667,
+    "geo": 0.49299997091293335
+  },
+  "weight_grid_steps": 1001,
+  "weight_search_score": 0.9955849889624724,
+  "temperature_calibration": true,
+  "temperatures": {
+    "swin": 0.5957285807247185,
+    "geo": 0.5451947992619857
+  },
+  "temperature_summary": {
+    "swin": {
+      "temperature": 0.5957285807247185,
+      "nll_before": 0.0655474931059979,
+      "nll_after": 0.023365678204575552
+    },
+    "geo": {
+      "temperature": 0.5451947992619857,
+      "nll_before": 0.0736891788926461,
+      "nll_after": 0.05562133162358798
+    }
+  },
+  "class_bias": {
+    "none": 0.0,
+    "Center": 0.0,
+    "Donut": 0.0,
+    "Edge-Loc": 0.0,
+    "Edge-Ring": 0.0,
+    "Loc": 0.0,
+    "Near-full": 0.0,
+    "Random": 0.0,
+    "Scratch": 0.0
+  },
+  "bias_search": false,
+  "bias_search_score": 0.9955849889624724,
+  "accuracy": 0.9710949028205236,
+  "macro_f1": 0.7859288407817169,
+  "weighted_f1": 0.9709334062310669
+}

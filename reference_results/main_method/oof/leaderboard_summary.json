@@ -1,0 +1,12 @@
+{
+  "protocol": "all_labeled_group_holdout20_dev5_oof",
+  "data_source": "dataset/LSWMD.pkl",
+  "prediction_source": "main_method/outputs/course_strict_holdout_v3/blend/best/oof_predictions.csv",
+  "primary_metric": "macro_f1",
+  "metrics": {
+    "accuracy": 0.9837816741590899,
+    "macro_f1": 0.9245132506016761,
+    "weighted_f1": 0.983641233680805
+  },
+  "note": "Development OOF tuning report only; use report/holdout for the sealed final evaluation."
+}
