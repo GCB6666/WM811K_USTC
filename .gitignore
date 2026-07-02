@@ -16,8 +16,8 @@ tmp/
 *.pdf
 
 # Deliverable documents
-!course_design.pdf
-!presentation/*.pdf
+!晶圆缺陷识别课程设计报告.pdf
+!晶圆缺陷识别项目PPT的pdf版.pdf
 
 # Local report source/build helpers are kept out of the GitHub submission.
 *.tex
@@ -26,3 +26,6 @@ tmp/
 build.bat
 compile_output.txt
 course_pdf_text.txt
+MANIFEST.md
+rewrite.py
+restructure.py

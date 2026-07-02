@@ -1,26 +1,37 @@
-# 晶圆缺陷分类课程项目复现包
+# 晶圆缺陷识别课程设计提交
 
-本目录是为课程提交整理的可移植源码包，包含：
+本仓库是课程设计作业提交包。最重要的交付文件放在根目录：
+
+- `晶圆缺陷识别课程设计报告.pdf`：课程设计报告终版；
+- `晶圆缺陷识别项目PPT.pptx`：答辩 PPT；
+- `晶圆缺陷识别项目PPT的pdf版.pdf`：PPT 的 PDF 版本。
+
+同时保留复现实验所需的必要源码、依赖说明、数据放置说明、报告插图和轻量参考结果，便于核验报告中的实验流程与指标。
+
+本仓库包含：
 
 - 主方案：批次安全的五折 Swin-Large 与 77 维几何特征融合；
 - 增强 CNN 辅助主方案：在主方案基础上增加轻量 WaferCNN、CNN TTA8 和高置信伪标签几何分支；
 - 补充方案：官方 Training/Test 协议下的 Swin-Large、几何融合和 DINOv2-Giant；
-- 中文详细报告；
+- 中文报告 PDF 与答辩 PPT；
 - 报告插图及可复现生成脚本；
 - 已完成实验的轻量参考结果；
 - 完整依赖与数据放置说明。
 
-模型权重、训练缓存、日志和 WM-811K 数据集未包含在压缩包中。所有实验均可重新训练。
+模型权重、训练缓存、日志、LaTeX 源码和 WM-811K 数据集未提交到仓库。实验可按下方说明重新训练。
 
 ## 目录结构
 
 ```text
-wafer_defect_course_submission/
+WM811K_USTC/
 ├── README.md
-├── REPORT.md
-├── requirements.txt
-├── environment.yml
-├── verify_package.py
+├── 晶圆缺陷识别课程设计报告.pdf
+├── 晶圆缺陷识别项目PPT.pptx
+├── 晶圆缺陷识别项目PPT的pdf版.pdf
+├── reproducibility/
+│   ├── requirements.txt
+│   ├── environment.yml
+│   └── verify_package.py
 ├── figures/
 ├── scripts/
 │   └── make_report_figures.py
@@ -54,6 +65,13 @@ conda create -n wafer-defect python=3.11 -y
 conda activate wafer-defect
 ```
 
+也可使用仓库提供的环境文件：
+
+```bash
+conda env create -f reproducibility/environment.yml
+conda activate wafer-defect
+```
+
 如果使用 NVIDIA CUDA 12.8，可先安装对应 PyTorch：
 
 ```bash
@@ -64,7 +82,7 @@ pip install torch==2.10.0 torchvision==0.25.0 \
 再安装其余依赖：
 
 ```bash
-pip install -r requirements.txt
+pip install -r reproducibility/requirements.txt
 ```
 
 其他 CUDA 版本或 CPU 环境请使用 PyTorch 官方提供的对应安装命令。
@@ -72,7 +90,7 @@ pip install -r requirements.txt
 运行轻量检查：
 
 ```bash
-python verify_package.py
+python reproducibility/verify_package.py
 ```
 
 ### 2.1 重新生成报告插图
@@ -293,4 +311,4 @@ Macro-F1 77.5822%
 
 主方案将全部有标签样本重新按 `lotName` 分组，衡量新批次泛化能力；补充方案遵循数据集官方 Training/Test 划分。两套结果使用不同测试集，不能直接进行数值排名。
 
-详细方法、消融实验和答辩建议见 [REPORT.md](REPORT.md)。
+详细方法、消融实验、结果分析和答辩内容见根目录中的报告 PDF 与 PPT。
