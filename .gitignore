@@ -13,3 +13,7 @@ dataset/LSWMD.pkl
 *.toc
 *.out
 *.pdf
+
+# Deliverable documents
+!course_design.pdf
+!presentation/*.pdf

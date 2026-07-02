@@ -56,11 +56,12 @@
 
 \makeatletter
 \def\verbatim@font{\normalfont\rmfamily\small}
+\newcommand{\mypagenum}{}
 \fancypagestyle{plain}{%
   \fancyhf{}%
   \def\ustc@hf@font{\fontsize{9bp}{11.7bp}\selectfont}%
   \fancyhead[C]{\ustc@hf@font 中国科学技术大学课程设计报告}%
-  \fancyfoot[C]{\ustc@hf@font\thepage}%
+  \fancyfoot[C]{\ustc@hf@font\mypagenum}%
   \let\@mkboth\@gobbletwo
   \let\chaptermark\@gobble
   \let\sectionmark\@gobble
@@ -100,16 +101,17 @@
 \frontmatter
 
 \begin{abstract}
-晶圆图谱缺陷分类是半导体制造过程中的典型质量检测任务。通过识别晶圆上失效芯粒的空间分布模式，可以辅助工程人员判断可能存在的设备异常、工艺漂移或局部污染问题。本文以 WM-811K/LSWMD 数据集为研究对象，完成 none、Center、Donut、Edge-Loc、Edge-Ring、Loc、Near-full、Random 和 Scratch 共九类晶圆图谱的自动分类。
-
-为提高实验结论的可信度，本项目设计了一套严格的批次安全评估协议：首先将全部 172,950 个有标签样本按照 lotName 分组，封存约 20\% 样本作为最终留出集；其余样本构成开发集，并继续进行五折分层分组交叉验证。模型方面，项目以 ImageNet-22K 预训练的 Swin-Large Transformer 为视觉主干，并融合 LightGBM、ExtraTrees、轻量 WaferCNN、CNN TTA8 概率源和高置信伪标签几何源。
-
-在开发集五折折外预测上，增强融合系统取得 98.5104\% Accuracy、93.0050\% Macro-F1 和 98.5000\% Weighted-F1。在完全封存、未参与模型选择的 34,588 个样本上，最终增强融合系统取得 98.4908\% Accuracy、93.0466\% Macro-F1 和 98.4784\% Weighted-F1。实验表明，批次安全划分、领域几何特征和深度视觉表征的互补融合能够提升晶圆缺陷分类的可信评估与综合性能。
+晶圆图谱缺陷分类需要在类别极度不平衡、晶圆尺寸不一致和同批次样本高度相关的条件下，可靠识别 WM-811K/LSWMD 中九类失效空间模式。
+本文构建了以 Swin-Large 深度视觉分支、LightGBM/ExtraTrees 几何分支、轻量 WaferCNN/TTA8 分支和高置信伪标签几何分支为核心的概率级融合系统，用深度表征补充几何先验，用几何统计约束深度模型的错误模式。
+为避免批次泄漏，全部 172,950 个有标签样本按 lotName 重新划分为 80\% 开发集和 20\% 封存集，所有模型选择、融合权重、类别偏置和后处理规则均仅由开发集五折 OOF 结果确定，封存集只在参数锁定后评估一次。
+在 34,588 个封存样本上，最终增强融合系统取得 98.4908\% Accuracy、93.0466\% Macro-F1 和 98.4784\% Weighted-F1。
 \end{abstract}
 
 \tableofcontents
 
 \mainmatter
+\setcounter{page}{1}
+\renewcommand{\mypagenum}{\thepage}
 \input{chapters/wafer_defect_course_report}
 
 \cleardoublepage
